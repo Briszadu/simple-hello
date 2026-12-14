@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
   TOTAL_POINTS, blockerResult, claims, faq, howItWorks, MEDIA_BASE,
-  offer, proofImages, situationResult, testimonials,
+  offer, situationResult, testimonials,
 } from "@/data/content";
 import { getCheckoutUrl } from "@/lib/checkout";
 import { ArrowRight, Check, Chevron, Shield, Star } from "./Icons";
+import ProofCarousel from "./ProofCarousel";
 
 type Props = { answers: Record<string, string> };
 
@@ -90,11 +91,7 @@ export default function Result({ answers }: Props) {
             </figure>
           ))}
         </div>
-        <div className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {proofImages.map((img, i) => (
-            <img key={img} src={MEDIA_BASE + img} alt={`Message de cliente ${i + 1}`} loading="lazy" className="max-h-72 w-auto shrink-0 snap-center rounded-xl border border-white/10 bg-white/5" />
-          ))}
-        </div>
+        <ProofCarousel />
       </section>
 
       {/* Oferta */}
