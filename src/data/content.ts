@@ -12,10 +12,10 @@ export const offer = {
   guaranteeDays: 15,
 };
 
-// Afirmações que NÃO foram incluídas por padrão porque não dá para verificá-las aqui.
+// Afirmações do copy original (não verificadas). Ativadas a pedido do dono do projeto para teste.
 // Ative somente se você puder comprovar cada uma delas.
 export const claims = {
-  enabled: false,
+  enabled: true,
   socialProof: "12.847 femmes ont activé le Loop en moins de 72h",
   authorBio:
     "Les Phrases de l'Obsession ont été développées par une équipe de psychologues et d'experts en relations amoureuses, après 3 ans d'études sur le comportement masculin et la neurochimie de l'attachement.",
