@@ -1,24 +1,22 @@
-# Simple Hello
+# Phrases de l'Obsession — Quiz
 
-oi
+Quiz mobile-first (React + Vite + TypeScript + Tailwind), reconstruit a partir de
+"Phrases de l'Obsession — GAMIFICADO v5 ULTRA (Copy Otimizada)" do Atomicat.
 
-This project was built with [Lovable](https://lovable.dev).
+Projeto Lovable: https://lovable.dev/projects/cdbf6a46-f4b4-4ece-be6f-4574dcab958f
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/cdbf6a46-f4b4-4ece-be6f-4574dcab958f).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Rodar localmente
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Onde editar
+
+Tudo (textos, perguntas, preco, link de checkout) fica em `src/data/content.ts`.
+O link do checkout recebe automaticamente os parametros `utm_*` da URL de entrada.
+
+## Fluxo
+
+Intro -> 5 perguntas (avanco automatico) -> analise -> resultado personalizado com oferta, depoimentos, FAQ e CTA fixo no mobile.
