@@ -24,14 +24,31 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const screens = ["Accueil", "Ma situation", "Phrase recommandée", "Ses réponses", "Plan 7 jours"];
-  const tapPositions = [
-    { left: "72%", top: "47%" },
-    { left: "74%", top: "76%" },
-    { left: "74%", top: "82%" },
-    { left: "70%", top: "61%" },
-    { left: "74%", top: "82%" },
+
+  const screens = [
+    {
+      eyebrow: "Son message",
+      title: "Il reste vague",
+      body: "« On verra cette semaine. »",
+      note: "Ne relancez pas tout de suite.",
+      button: "Voir la phrase",
+    },
+    {
+      eyebrow: "Votre phrase",
+      title: "Réponse recommandée",
+      body: phrasePreview[situation],
+      note: `Ton ${styleLabels[answers.style] || "naturel et juste"}`,
+      button: "Voir le plan",
+    },
+    {
+      eyebrow: "Plan 7 jours",
+      title: "Avancer en douceur",
+      body: plan[0]?.title || "Poser les bases",
+      note: "Puis un pas simple chaque jour.",
+      button: "Recommencer",
+    },
   ];
+  const screen = screens[step];
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -51,116 +68,48 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
 
   useEffect(() => {
     if (!inView || reducedMotion) return;
-    const timer = window.setInterval(() => setStep((current) => (current + 1) % screens.length), 2300);
+    const timer = window.setInterval(() => setStep((current) => (current + 1) % screens.length), 3000);
     return () => window.clearInterval(timer);
   }, [inView, reducedMotion, screens.length]);
 
   return (
-    <div
-      ref={rootRef}
-      className="mx-auto w-[150px] rounded-[1.7rem] border border-white/20 bg-black p-2 shadow-[0_18px_45px_rgba(0,0,0,.55)]"
-      role="img"
-      aria-label="Démonstration animée de l’espace Phrases de l’Obsession : situation, phrase recommandée, réponses possibles et plan de 7 jours"
-    >
-      <div className="relative flex h-[330px] flex-col overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-[#1a0710] to-night px-3 py-4" aria-hidden>
-        <div className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-white/20" />
-        <div key={step} className="app-demo-screen flex min-h-0 flex-1 flex-col">
-          {step === 0 && (
-            <>
-              <div className="flex items-center justify-between">
-                <p className="text-[8px] font-bold uppercase tracking-[.18em] text-gold">Votre espace</p>
-                <Rose className="rose-pulse h-5 w-5 text-gold-light" />
-              </div>
-              <p className="mt-2 font-display text-[1.15rem] font-bold leading-tight text-cream">Phrases de l’Obsession</p>
-              <p className="mt-1 text-[9px] leading-relaxed text-cream/55">Votre diagnostic est prêt.</p>
-              <div className="mt-4 space-y-2">
-                {["Ma situation", "Ses réponses", "Plan 7 jours"].map((item, index) => (
-                  <div key={item} className={`rounded-lg border px-2 py-2 text-[10px] font-semibold ${index === 0 ? "border-gold/60 bg-gold/10 text-gold-light" : "border-white/10 bg-white/[0.06] text-cream/80"}`}>{item}</div>
-                ))}
-              </div>
-            </>
-          )}
-          {step === 1 && (
-            <>
-              <p className="text-[8px] font-bold uppercase tracking-[.18em] text-gold">Ma situation</p>
-              <p className="mt-2 font-display text-lg font-bold leading-tight text-cream">{situationLabels[situation]}</p>
-              <div className="app-demo-message mt-4 rounded-xl border border-white/10 bg-white/[0.06] p-2.5">
-                <p className="text-[8px] font-bold uppercase tracking-wider text-gold">Blocage</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-cream/80">{blockerLabels[answers.blocker] || "Trouver les bons mots"}</p>
-              </div>
-              <div className="app-demo-message mt-2 rounded-xl border border-white/10 bg-white/[0.06] p-2.5 [animation-delay:160ms]">
-                <p className="text-[8px] font-bold uppercase tracking-wider text-gold">Objectif</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-cream/80">{wishLabels[answers.wish] || "Retrouver une dynamique plus juste"}</p>
-              </div>
-            </>
-          )}
-          {step === 2 && (
-            <>
-              <p className="text-[8px] font-bold uppercase tracking-[.18em] text-gold">Phrase recommandée</p>
-              <div className="app-demo-message mt-4 rounded-2xl rounded-br-md bg-gradient-to-br from-wine to-wine-dark p-3 text-[10.5px] italic leading-relaxed text-white shadow-[0_10px_28px_rgba(200,16,46,.35)]">
-                {phrasePreview[situation]}
-              </div>
-              <p className="mt-3 flex items-center gap-1.5 text-[9px] font-semibold text-cream/60">
-                <Rose className="h-4 w-4 text-gold" /> Ton : {styleLabels[answers.style] || "naturel et juste"}
-              </p>
-              <div className="mt-3 rounded-xl border border-gold/25 bg-gold/[0.07] p-2.5 text-[9.5px] leading-relaxed text-cream/70">
-                Timing et réponse de suivi inclus dans le programme.
-              </div>
-            </>
-          )}
-          {step === 3 && (
-            <>
-              <p className="text-[8px] font-bold uppercase tracking-[.18em] text-gold">Ses réponses</p>
-              <div className="app-demo-message mt-4 max-w-[92%] rounded-2xl rounded-bl-md bg-white/[0.09] p-3 text-[10.5px] leading-relaxed text-cream/90">
-                On verra cette semaine.
-              </div>
-              <div className="mt-4 space-y-2">
-                {["Il se rapproche", "Il reste vague", "Il met du temps"].map((item, index) => (
-                  <div key={item} className={`app-demo-message rounded-full border px-2.5 py-2 text-center text-[9.5px] font-bold ${index === 1 ? "border-gold/70 bg-gold/10 text-gold-light" : "border-white/10 bg-white/[0.05] text-cream/65"}`} style={{ animationDelay: `${index * 140}ms` }}>{item}</div>
-                ))}
-              </div>
-              <p className="mt-3 text-[9px] leading-relaxed text-cream/55">Choisissez sa réaction, puis la réponse adaptée.</p>
-            </>
-          )}
-          {step === 4 && (
-            <>
-              <p className="text-[8px] font-bold uppercase tracking-[.18em] text-gold">Plan 7 jours</p>
-              <p className="mt-2 font-display text-lg font-bold leading-tight text-cream">Avancer sans pression</p>
-              <div className="mt-4 space-y-2">
-                {plan.slice(0, 3).map((item, index) => (
-                  <div key={item.day} className="app-demo-message flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] p-2.5" style={{ animationDelay: `${index * 150}ms` }}>
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-wine to-wine-dark text-[8px] font-extrabold text-white">{item.day.replace("Jour ", "J")}</span>
-                    <span className="text-[9.5px] font-semibold leading-tight text-cream/85">{item.title}</span>
-                    {index === 0 && <Check className="ml-auto h-3.5 w-3.5 shrink-0 text-gold" />}
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+    <div ref={rootRef} className="mx-auto w-full max-w-[250px]">
+      <div
+        className="mx-auto w-full rounded-[2rem] border border-white/15 bg-black p-2 shadow-[0_20px_50px_rgba(0,0,0,.5)]"
+        role="img"
+        aria-label="Aperçu simplifié du programme : son message, la phrase recommandée et le plan de 7 jours"
+      >
+        <div className="flex h-[360px] flex-col rounded-[1.65rem] bg-gradient-to-b from-[#1a0710] to-night px-5 py-5" aria-hidden>
+          <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-white/20" />
 
-        <div className="mt-3 shrink-0">
-          <div className="btn-primary !min-h-[38px] !px-3 !py-2 !text-[10px]">
-            {step === 0 ? "Commencer" : step === 1 ? "Voir ma phrase" : step === 2 ? "Voir les réponses" : step === 3 ? "Voir mon plan" : "Commencer"}
-            <ArrowRight className="btn-arrow h-3.5 w-3.5" />
-          </div>
-          <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
-            <div className="app-demo-progress h-full rounded-full bg-gradient-to-r from-wine to-gold" style={{ width: `${((step + 1) / screens.length) * 100}%` }} />
-          </div>
-          <div className="mt-2 flex justify-center gap-1.5">
-            {screens.map((screen, index) => (
-              <span key={screen} className={`h-1.5 rounded-full transition-all duration-300 ${index === step ? "w-4 bg-gold" : "w-1.5 bg-white/25"}`} />
-            ))}
+          <div key={step} className="app-demo-screen flex min-h-0 flex-1 flex-col pt-7">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[9px] font-bold uppercase tracking-[.2em] text-gold">{screen.eyebrow}</p>
+              <Rose className="h-5 w-5 shrink-0 text-gold-light" />
+            </div>
+
+            <p className="mt-3 font-display text-[1.35rem] font-bold leading-tight text-cream">{screen.title}</p>
+
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.055] p-4">
+              <p className="text-[13px] italic leading-relaxed text-cream/90">{screen.body}</p>
+              <p className="mt-3 text-[11px] leading-relaxed text-cream/50">{screen.note}</p>
+            </div>
+
+            <div className="mt-auto flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-wine to-wine-dark px-4 text-[12px] font-bold text-white">
+              {screen.button}
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            </div>
           </div>
         </div>
+      </div>
 
-        {!reducedMotion && (
+      <div className="mt-4 flex justify-center gap-2" aria-hidden>
+        {screens.map((item, index) => (
           <span
-            key={`tap-${step}`}
-            className="app-demo-tap pointer-events-none absolute z-10 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold-light/80 bg-gold/15"
-            style={tapPositions[step]}
+            key={item.eyebrow}
+            className={`h-1.5 rounded-full transition-all duration-300 ${index === step ? "w-5 bg-gold" : "w-1.5 bg-white/25"}`}
           />
-        )}
+        ))}
       </div>
     </div>
   );
@@ -285,7 +234,7 @@ export default function Result({ answers, onRestart }: Props) {
   }, []);
 
   return (
-    <main data-quiz-screen="result" className="mx-auto w-full max-w-md px-5 pb-32 pt-8">
+    <main data-quiz-screen="result" className={`mx-auto w-full max-w-md px-5 pb-12 transition-[padding] duration-300 ${showSticky ? "pt-[7.5rem]" : "pt-8"}`}>
       <section className="animate-fade-up text-center">
         <p className="eyebrow">Votre diagnostic personnalisé</p>
         <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
@@ -352,18 +301,14 @@ export default function Result({ answers, onRestart }: Props) {
 
       <section className="mt-12" aria-labelledby="programme">
         <h2 id="programme" className="text-center text-3xl">Dans le programme</h2>
-        <div className="mt-6 grid grid-cols-[150px_1fr] items-center gap-3">
+        <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-relaxed text-cream/60">
+          Un espace simple pour savoir quoi écrire, quand l’envoyer et comment répondre.
+        </p>
+        <div className="mt-7">
           <AppDemo answers={answers} situation={situation} plan={profile.plan} />
-          <ul className="space-y-3">
-            {modules.slice(0, 3).map((module) => (
-              <li key={module.title} className="text-sm leading-relaxed text-cream/70">
-                <strong className="block text-cream">{module.title}</strong>{module.text}
-              </li>
-            ))}
-          </ul>
         </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {modules.slice(3).map((module) => (
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {modules.map((module) => (
             <article key={module.title} className="glass p-4">
               <h3 className="font-sans text-[15px] font-bold tracking-normal text-cream">{module.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-cream/65">{module.text}</p>
@@ -448,11 +393,11 @@ export default function Result({ answers, onRestart }: Props) {
       </footer>
 
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/90 px-4 pt-3 backdrop-blur-md transition-transform duration-300 sm:hidden ${showSticky ? "translate-y-0" : "translate-y-full"}`}
-        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+        className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-ink/92 px-4 pb-3 backdrop-blur-md transition-transform duration-300 sm:hidden ${showSticky ? "translate-y-0" : "-translate-y-full"}`}
+        style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
         aria-hidden={!showSticky}
       >
-        <a href={getCheckoutUrl()} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" className="btn-primary checkout-cta !min-h-[52px] !py-3">
+        <a href={getCheckoutUrl()} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" className="btn-primary checkout-cta mx-auto !min-h-[50px] max-w-md !py-3">
           Accéder pour {offer.price}<ArrowRight className="btn-arrow h-5 w-5" />
         </a>
       </div>
