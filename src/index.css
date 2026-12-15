@@ -18,11 +18,69 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-center text-base font-bold text-white transition active:scale-[.98];
+    @apply relative isolate inline-flex min-h-[56px] w-full items-center justify-center gap-2 overflow-hidden rounded-2xl px-6 py-4 text-center text-base font-bold text-white transition-[filter] active:scale-[.98];
     background: linear-gradient(135deg, #C8102E 0%, #7A0018 100%);
     box-shadow: 0 10px 36px rgba(200,16,46,.45), 0 0 0 1px rgba(201,145,42,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    animation: ctaPulse 2.4s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform, box-shadow;
   }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -35%;
+    width: 34%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.34), transparent);
+    transform: translateX(-180%) skewX(-18deg);
+    animation: ctaShine 2.4s ease-in-out infinite;
+  }
+  .btn-primary--hero { animation-duration: 2s; }
+  .btn-primary--hero::before { animation-duration: 2s; }
   .btn-primary:hover { filter: brightness(1.1); }
+  .btn-primary:disabled { animation: none; }
+  .btn-primary:disabled::before { animation: none; opacity: 0; }
+  .btn-secondary {
+    @apply relative isolate inline-flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-2xl border border-gold/45 bg-gold/[0.07] px-6 py-3.5 text-center text-[15px] font-bold text-gold-light transition-[filter,background-color] active:scale-[.98];
+    box-shadow: 0 8px 28px rgba(201,145,42,.14), inset 0 1px 0 rgba(255,255,255,.06);
+    animation: ctaPulseSoft 2.8s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform, box-shadow;
+  }
+  .btn-secondary::before {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -35%;
+    width: 30%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(245,200,66,.22), transparent);
+    transform: translateX(-180%) skewX(-18deg);
+    animation: ctaShine 2.8s ease-in-out infinite;
+  }
+  .btn-secondary:hover { background-color: rgba(201,145,42,.12); filter: brightness(1.06); }
+  .btn-option {
+    animation: fadeUp .5s cubic-bezier(.16,1,.3,1) both, optionGlow 3.6s ease-in-out infinite;
+    will-change: box-shadow;
+  }
+  .btn-option:disabled { animation: none; }
+  .btn-arrow {
+    flex-shrink: 0;
+    animation: arrowNudge 1.6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .rose-pulse {
+    animation: rosePulse 2.2s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform, filter;
+  }
+  .app-demo-screen { animation: appScreenIn .5s cubic-bezier(.16,1,.3,1) both; }
+  .app-demo-message { animation: appMessageIn .55s cubic-bezier(.16,1,.3,1) both; }
+  .app-demo-tap {
+    animation: appTap 1.15s ease-out infinite;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+  .app-demo-progress { transition: width .45s cubic-bezier(.16,1,.3,1); }
   .glass {
     @apply rounded-2xl border border-white/10 bg-white/[0.045] backdrop-blur-sm;
     box-shadow: 0 2px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
@@ -62,6 +120,68 @@
 @keyframes metricGrow {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ctaPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 36px rgba(200,16,46,.45), 0 0 0 1px rgba(201,145,42,.35), 0 0 0 0 rgba(245,200,66,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  50% {
+    transform: scale(1.018);
+    box-shadow: 0 14px 48px rgba(200,16,46,.68), 0 0 0 1px rgba(245,200,66,.62), 0 0 0 7px rgba(245,200,66,0), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+}
+
+@keyframes ctaPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 28px rgba(201,145,42,.14), 0 0 0 0 rgba(245,200,66,.22), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  50% {
+    transform: scale(1.012);
+    box-shadow: 0 10px 34px rgba(201,145,42,.24), 0 0 0 6px rgba(245,200,66,0), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+}
+
+@keyframes ctaShine {
+  0%, 42% { transform: translateX(-180%) skewX(-18deg); }
+  72%, 100% { transform: translateX(520%) skewX(-18deg); }
+}
+
+@keyframes arrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes optionGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,66,0); }
+  50% { box-shadow: 0 8px 26px rgba(200,16,46,.16), 0 0 0 1px rgba(245,200,66,.14); }
+}
+
+@keyframes rosePulse {
+  0%, 100% { transform: scale(1) rotate(-1deg); filter: drop-shadow(0 0 0 rgba(245,200,66,0)); }
+  50% { transform: scale(1.07) rotate(1deg); filter: drop-shadow(0 0 10px rgba(245,200,66,.42)); }
+}
+
+@keyframes appScreenIn {
+  from { opacity: 0; transform: translateX(14px) scale(.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes appMessageIn {
+  from { opacity: 0; transform: translateY(9px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes appTap {
+  0% { opacity: .85; transform: scale(.45); }
+  70%, 100% { opacity: 0; transform: scale(1.65); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -24,7 +24,7 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
   };
 
   return (
-    <main data-quiz-question={question.id} className="mx-auto w-full max-w-md px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7">
+    <main data-quiz-question={question.id} className="mx-auto w-full max-w-md px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5">
       <div className="animate-fade-up">
         <p className="eyebrow">{question.phase}</p>
         <h1 className="mt-3 text-[1.9rem] sm:text-4xl">{question.title}</h1>
@@ -66,7 +66,7 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
             <span>0 · légère</span><span>10 · très forte</span>
           </div>
           <button onClick={() => choose(String(intensity))} disabled={locked} className="btn-primary mt-7 disabled:opacity-60">
-            Continuer<ArrowRight className="h-5 w-5" />
+            Continuer<ArrowRight className="btn-arrow h-5 w-5" />
           </button>
         </section>
       ) : (
@@ -81,7 +81,7 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
                 disabled={locked}
                 onClick={() => choose(option.id)}
                 style={{ animationDelay: `${70 + index * 60}ms` }}
-                className={`flex min-h-[64px] w-full animate-fade-up items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition active:scale-[.985] disabled:cursor-default ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
+                className={`btn-option flex min-h-[64px] w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition active:scale-[.985] disabled:cursor-default ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
               >
                 <span className="flex-1">
                   <span className="block text-[15px] font-semibold leading-snug">{option.label}</span>

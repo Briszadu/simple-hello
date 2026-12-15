@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { intro, offer } from "@/data/content";
-import { ArrowRight, Check, Shield, Sparkle } from "./Icons";
+import { ArrowRight, Check, Shield, Rose } from "./Icons";
 
 const replies = [
   {
@@ -37,10 +37,20 @@ export default function Intro({ onStart }: { onStart: () => void }) {
         <p className="mx-auto mt-4 max-w-sm text-[15px] leading-relaxed text-cream/70">{intro.sub}</p>
       </div>
 
-      <section className="glass mt-7 animate-fade-up p-4 [animation-delay:100ms]" aria-label="Exemple de conversation">
+      <div className="mt-6 animate-fade-up [animation-delay:80ms]">
+        <button onClick={onStart} className="btn-primary btn-primary--hero">
+          {intro.cta}<ArrowRight className="btn-arrow h-5 w-5" />
+        </button>
+        <p className="mt-3 text-center text-xs text-cream/55">{intro.meta}</p>
+        <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-cream/55">
+          <Shield className="h-4 w-4 text-gold" /> Diagnostic éducatif · garantie {offer.guaranteeDays} jours après achat
+        </p>
+      </div>
+
+      <section className="glass mt-7 animate-fade-up p-4 [animation-delay:140ms]" aria-label="Exemple de conversation">
         <div className="mb-4 flex items-center justify-between">
           <p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold">Essayez le mécanisme</p>
-          <Sparkle className="h-4 w-4 text-gold" />
+          <Rose className="h-5 w-5 shrink-0 text-gold" />
         </div>
         <div className="max-w-[86%] rounded-2xl rounded-bl-md bg-white/[0.08] px-4 py-3 text-sm leading-relaxed text-cream/85">
           Désolé, j’ai été très occupé ces derniers jours. On verra cette semaine.
@@ -55,7 +65,7 @@ export default function Intro({ onStart }: { onStart: () => void }) {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setChoice(reply.id)}
-                className={`ml-auto block w-[92%] rounded-2xl rounded-br-md border px-4 py-3 text-left text-sm leading-relaxed transition active:scale-[.99] ${active ? "border-gold/70 bg-gradient-to-br from-wine to-wine-dark text-white" : "border-white/10 bg-wine/25 text-cream/85 hover:border-gold/40"}`}
+                className={`btn-option ml-auto block w-[92%] rounded-2xl rounded-br-md border px-4 py-3 text-left text-sm leading-relaxed transition active:scale-[.99] ${active ? "border-gold/70 bg-gradient-to-br from-wine to-wine-dark text-white" : "border-white/10 bg-wine/25 text-cream/85 hover:border-gold/40"}`}
               >
                 {reply.text}
               </button>
@@ -71,15 +81,9 @@ export default function Intro({ onStart }: { onStart: () => void }) {
         </div>
       </section>
 
-      <div className="mt-6 animate-fade-up [animation-delay:180ms]">
-        <button onClick={onStart} className="btn-primary animate-glow">
-          {intro.cta}<ArrowRight className="h-5 w-5" />
-        </button>
-        <p className="mt-3 text-center text-xs text-cream/55">{intro.meta}</p>
-        <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-cream/55">
-          <Shield className="h-4 w-4 text-gold" /> Diagnostic éducatif · garantie {offer.guaranteeDays} jours après achat
-        </p>
-      </div>
+      <button onClick={onStart} className="btn-secondary mt-5">
+        Commencer mon diagnostic<ArrowRight className="btn-arrow h-5 w-5" />
+      </button>
     </main>
   );
 }
