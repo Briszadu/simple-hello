@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Question } from "@/data/content";
-import { Check } from "./Icons";
+import { ArrowRight, Check } from "./Icons";
 
 type Props = {
   question: Question;
@@ -9,57 +9,92 @@ type Props = {
 };
 
 export default function QuestionScreen({ question, selected, onSelect }: Props) {
-  const [gain, setGain] = useState(false);
-  const timer = useRef<number>();
+  const [locked, setLocked] = useState(false);
+  const [intensity, setIntensity] = useState(() => Number(selected || 6));
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    setLocked(false);
+    setIntensity(Number(selected || 6));
+  }, [question.id, selected]);
 
   const choose = (id: string) => {
-    if (selected) return; // evita duplo toque durante a transição
-    setGain(true);
+    if (locked) return;
+    setLocked(true);
     onSelect(id);
   };
 
   return (
-    <main className="relative mx-auto w-full max-w-md px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7">
-      {gain && (
-        <span aria-hidden className="pointer-events-none absolute right-5 top-2 animate-gain text-lg font-extrabold text-gold-light">
-          +{question.points} 💎
-        </span>
-      )}
+    <main data-quiz-question={question.id} className="mx-auto w-full max-w-md px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7">
       <div className="animate-fade-up">
-        <h1 className="text-[1.9rem] sm:text-4xl">{question.title}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-cream/60">{question.subtitle}</p>
+        <p className="eyebrow">{question.phase}</p>
+        <h1 className="mt-3 text-[1.9rem] sm:text-4xl">{question.title}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-cream/65">{question.subtitle}</p>
       </div>
 
-      <div role="radiogroup" aria-label={question.title} className="mt-7 flex flex-col gap-3">
-        {question.options.map((opt, i) => {
-          const isSel = selected === opt.id;
-          return (
-            <button
-              key={opt.id}
-              role="radio"
-              aria-checked={isSel}
-              onClick={() => choose(opt.id)}
-              style={{ animationDelay: `${80 + i * 70}ms` }}
-              className={`group flex min-h-[64px] w-full animate-fade-up items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[15px] font-medium leading-snug transition active:scale-[.985] ${
-                isSel
-                  ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]"
-                  : "border-white/10 bg-white/[0.045] text-cream/85 hover:border-gold/50 hover:bg-gold/[0.07]"
-              }`}
-            >
-              <span className="text-2xl" aria-hidden>{opt.emoji}</span>
-              <span className="flex-1">{opt.text}</span>
-              <span
-                aria-hidden
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${isSel ? "border-gold bg-gold text-ink" : "border-white/25"}`}
+      {question.kind === "scenario" && question.message && (
+        <section className="glass mt-7 animate-fade-up p-4" aria-label="Message reçu">
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-[.18em] text-gold">Message reçu</p>
+          <div className="max-w-[88%] rounded-2xl rounded-bl-md bg-white/[0.08] px-4 py-3 text-[15px] leading-relaxed text-cream/90">
+            {question.message}
+          </div>
+        </section>
+      )}
+
+      {question.kind === "slider" ? (
+        <section className="glass mt-8 animate-fade-up p-5">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-cream/50">Intensité ressentie</p>
+              <p className="mt-1 text-sm text-cream/65">
+                {intensity <= 3 ? "Présente, mais gérable" : intensity <= 6 ? "Elle occupe souvent mes pensées" : intensity <= 8 ? "Elle pèse vraiment sur mon moral" : "Elle me fait souffrir presque chaque jour"}
+              </p>
+            </div>
+            <output htmlFor="intensity" className="font-display text-5xl font-bold text-gold-light">{intensity}</output>
+          </div>
+          <input
+            id="intensity"
+            type="range"
+            min="0"
+            max="10"
+            step="1"
+            value={intensity}
+            onChange={(event) => setIntensity(Number(event.target.value))}
+            aria-label="Intensité de la situation, de 0 à 10"
+            className="quiz-range mt-6 w-full"
+          />
+          <div className="mt-2 flex justify-between text-[11px] font-semibold text-cream/45">
+            <span>0 · légère</span><span>10 · très forte</span>
+          </div>
+          <button onClick={() => choose(String(intensity))} disabled={locked} className="btn-primary mt-7 disabled:opacity-60">
+            Continuer<ArrowRight className="h-5 w-5" />
+          </button>
+        </section>
+      ) : (
+        <div role="radiogroup" aria-label={question.title} className="mt-7 flex flex-col gap-3">
+          {question.options?.map((option, index) => {
+            const isSelected = selected === option.id && locked;
+            return (
+              <button
+                key={option.id}
+                role="radio"
+                aria-checked={selected === option.id}
+                disabled={locked}
+                onClick={() => choose(option.id)}
+                style={{ animationDelay: `${70 + index * 60}ms` }}
+                className={`flex min-h-[64px] w-full animate-fade-up items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition active:scale-[.985] disabled:cursor-default ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
               >
-                {isSel && <Check className="h-4 w-4" />}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <span className="flex-1">
+                  <span className="block text-[15px] font-semibold leading-snug">{option.label}</span>
+                  {option.detail && <span className={`mt-1 block text-[13px] leading-relaxed ${isSelected ? "text-white/75" : "text-cream/55"}`}>{option.detail}</span>}
+                </span>
+                <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${isSelected ? "border-gold bg-gold text-ink" : "border-white/25"}`}>
+                  {isSelected && <Check className="h-4 w-4" />}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </main>
   );
 }

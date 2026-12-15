@@ -1,55 +1,93 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Analyzing from "@/components/Analyzing";
+import Feedback from "@/components/Feedback";
 import Intro from "@/components/Intro";
 import ProgressHeader from "@/components/ProgressHeader";
 import QuestionScreen from "@/components/QuestionScreen";
 import Result from "@/components/Result";
-import { questions } from "@/data/content";
+import { feedbackByQuestion, getQuestions, type Answers } from "@/data/content";
 import { load, save } from "@/lib/storage";
 
-type Screen = "intro" | "analyzing" | "result" | `q${number}`;
+type Screen = "intro" | "analyzing" | "result" | `q${number}` | `f${number}`;
 
-function initial(): { screen: Screen; answers: Record<string, string> } {
+function initial(): { screen: Screen; answers: Answers } {
   const saved = load();
   if (!saved) return { screen: "intro", answers: {} };
-  // Nunca retoma direto na tela de análise
-  const screen = (saved.screen === "analyzing" ? "result" : saved.screen) as Screen;
+  const questions = getQuestions(saved.answers);
+  let screen = saved.screen as Screen;
+  if (screen === "analyzing") screen = "result";
+  if (/^[qf]\d+$/.test(screen)) {
+    const index = Number(screen.slice(1));
+    if (!Number.isInteger(index) || index < 0 || index >= questions.length) screen = "intro";
+  } else if (!["intro", "result"].includes(screen)) {
+    screen = "intro";
+  }
+  if (screen === "result" && !saved.answers.situation) screen = "intro";
   return { screen, answers: saved.answers };
+}
+
+function emitQuizEvent(name: string, detail: Record<string, string | number>) {
+  window.dispatchEvent(new CustomEvent("quiz:funnel", { detail: { name, ...detail } }));
 }
 
 export default function App() {
   const [{ screen, answers }, setState] = useState(initial);
+  const timer = useRef<number>();
+  const questions = useMemo(() => getQuestions(answers), [answers]);
 
   useEffect(() => {
-    save({ screen, answers });
+    save({ version: 2, screen, answers });
     window.scrollTo({ top: 0 });
+    emitQuizEvent("screen_view", { screen });
   }, [screen, answers]);
 
-  const go = useCallback((next: Screen) => setState((s) => ({ ...s, screen: next })), []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  if (screen === "intro") return <Intro onStart={() => go("q0")} />;
-  if (screen === "analyzing") return <Analyzing onDone={() => go("result")} />;
-  if (screen === "result") return <Result answers={answers} />;
+  const go = useCallback((next: Screen) => setState((state) => ({ ...state, screen: next })), []);
+
+  if (screen === "intro") {
+    return <Intro onStart={() => { emitQuizEvent("quiz_start", {}); go("q0"); }} />;
+  }
+  if (screen === "analyzing") return <Analyzing answers={answers} onDone={() => go("result")} />;
+  if (screen === "result") return <Result answers={answers} onRestart={() => setState({ screen: "intro", answers: {} })} />;
 
   const index = Number(screen.slice(1));
-  const q = questions[index];
-  const points = questions.slice(0, index + (answers[q.id] ? 1 : 0)).reduce((s, x) => s + x.points, 0);
+  const question = questions[index];
+  if (!question) return <Intro onStart={() => go("q0")} />;
 
-  const select = (optionId: string) => {
-    setState((s) => ({ ...s, answers: { ...s.answers, [q.id]: optionId } }));
-    window.setTimeout(() => go(index + 1 < questions.length ? (`q${index + 1}` as Screen) : "analyzing"), 480);
+  const nextAfterQuestion = (questionIndex: number): Screen => {
+    const current = questions[questionIndex];
+    if (feedbackByQuestion[current.id]) return `f${questionIndex}` as Screen;
+    return questionIndex + 1 < questions.length ? (`q${questionIndex + 1}` as Screen) : "analyzing";
+  };
+
+  const select = (value: string) => {
+    const nextAnswers = { ...answers, [question.id]: value };
+    if (question.id === "situation" && answers.situation !== value) delete nextAnswers.branch;
+    setState((state) => ({ ...state, answers: nextAnswers }));
+    emitQuizEvent("question_answer", { question: question.id, step: index + 1 });
+    timer.current = window.setTimeout(() => go(nextAfterQuestion(index)), 420);
+  };
+
+  const back = () => {
+    if (screen.startsWith("f")) return go(`q${index}` as Screen);
+    if (index === 0) return go("intro");
+    const previous = questions[index - 1];
+    return go(feedbackByQuestion[previous.id] ? (`f${index - 1}` as Screen) : (`q${index - 1}` as Screen));
   };
 
   return (
     <>
-      <ProgressHeader
-        step={index + 1}
-        total={questions.length}
-        points={points}
-        level={q.level}
-        onBack={() => go(index === 0 ? "intro" : (`q${index - 1}` as Screen))}
-      />
-      <QuestionScreen key={q.id} question={q} selected={answers[q.id]} onSelect={select} />
+      <ProgressHeader step={index + 1} total={questions.length} phase={question.phase} onBack={back} />
+      {screen.startsWith("f") ? (
+        <Feedback
+          title={feedbackByQuestion[question.id].title}
+          text={feedbackByQuestion[question.id].text}
+          onContinue={() => go(index + 1 < questions.length ? (`q${index + 1}` as Screen) : "analyzing")}
+        />
+      ) : (
+        <QuestionScreen key={`${question.id}-${answers.situation || "none"}`} question={question} selected={answers[question.id]} onSelect={select} />
+      )}
     </>
   );
 }

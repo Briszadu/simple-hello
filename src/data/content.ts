@@ -1,154 +1,252 @@
-// Todo o texto e configuração do quiz ficam aqui. Edite este arquivo para mudar copy, preço ou link de checkout.
+// Conteúdo e regras do quiz V2. Checkout e tracking ficam fora deste arquivo.
 
 export const CHECKOUT_URL = "https://pay.hotmart.com/Y106047173K?off=600685h7&checkoutMode=10";
-
 export const MEDIA_BASE = "https://media.atomicatmedia.net/u/xj1IHnuUmoMuHpRxPm6lTAdGRuE2/Pictures/";
 
 export const offer = {
   name: "Phrases de l'Obsession",
-  originalPrice: "€229,90", // precisa ter sido o preço realmente praticado antes (regra UE do preço de referência)
   price: "€19,90",
-  saving: "€210",
-  guaranteeDays: 15,
+  guaranteeDays: 7,
 };
 
-// Afirmações do copy original (não verificadas). Ativadas a pedido do dono do projeto para teste.
-// Ative somente se você puder comprovar cada uma delas.
-export const claims = {
-  enabled: true,
-  socialProof: "12.847 femmes ont activé le Loop en moins de 72h",
-  authorBio:
-    "Les Phrases de l'Obsession ont été développées par une équipe de psychologues et d'experts en relations amoureuses, après 3 ans d'études sur le comportement masculin et la neurochimie de l'attachement.",
-  resultsTiming:
-    "La plupart des femmes remarquent un changement dans son comportement en moins de 72h après avoir appliqué les premières phrases.",
-};
-
-export type Option = { id: string; emoji: string; text: string };
+export type Situation = "single" | "distant" | "passion" | "ex";
+export type Answers = Record<string, string>;
+export type Option = { id: string; label: string; detail?: string };
 export type Question = {
-  id: "situation" | "blocker" | "wish" | "duration" | "ready";
+  id: string;
+  phase: "Situation" | "Blocage" | "Objectif" | "Profil";
+  kind: "choice" | "slider" | "scenario";
   title: string;
   subtitle: string;
-  points: number;
-  level: string;
-  options: Option[];
+  options?: Option[];
+  message?: string;
 };
 
-export const questions: Question[] = [
-  {
-    id: "situation",
-    title: "Où en êtes-vous en ce moment ?",
-    subtitle: "Votre situation détermine quelles phrases auront le plus d’impact sur lui.",
-    points: 60,
-    level: "Éveillée",
-    options: [
-      { id: "single", emoji: "💔", text: "Je suis seule et je veux attirer l’homme idéal" },
-      { id: "distant", emoji: "💬", text: "Je fréquente quelqu’un mais il garde ses distances" },
-      { id: "passion", emoji: "❤️", text: "Je suis en couple mais la passion a disparu" },
-      { id: "ex", emoji: "🔥", text: "Je veux reconquérir mon ex" },
-    ],
-  },
-  {
-    id: "blocker",
-    title: "Qu'est-ce qui vous bloque le plus ?",
-    subtitle: "Soyez honnête — cela rend votre résultat bien plus précis.",
-    points: 80,
-    level: "Curieuse",
-    options: [
-      { id: "fear", emoji: "😰", text: "J'ai peur d'être rejetée ou de paraître trop intensément intéressée" },
-      { id: "attraction", emoji: "🤷", text: "Je ne sais pas comment créer l'attraction de manière naturelle" },
-      { id: "cold", emoji: "😞", text: "Il est distant et froid sans que je comprenne pourquoi" },
-      { id: "invisible", emoji: "😔", text: "Je me sens invisible — il ne me traite pas en priorité" },
-    ],
-  },
-  {
-    id: "wish",
-    title: "Si vous pouviez changer UNE chose dès demain dans votre vie amoureuse…",
-    subtitle: "Ce serait quoi ? Votre réponse affine votre profil.",
-    points: 100,
-    level: "Déterminée",
-    options: [
-      { id: "think", emoji: "💫", text: "Qu'il pense à moi en permanence et veuille me voir sans arrêt" },
-      { id: "desire", emoji: "🔥", text: "Qu'il soit follement attiré et me désire avec une intensité que je n'ai jamais sentie" },
-      { id: "commit", emoji: "👑", text: "Qu'il s'engage dans une relation sérieuse et durable" },
-      { id: "priority", emoji: "🏆", text: "Qu'il me place au centre de sa vie et me traite en priorité absolue" },
-    ],
-  },
-  {
-    id: "duration",
-    title: "Depuis combien de temps vivez-vous avec ce problème ?",
-    subtitle: "Pas de jugement — votre honnêteté affine votre résultat.",
-    points: 120,
-    level: "Audacieuse",
-    options: [
-      { id: "weeks", emoji: "⏰", text: "Quelques semaines — je commence à chercher une solution" },
-      { id: "months", emoji: "📅", text: "Quelques mois — j'ai essayé des choses sans résultat durable" },
-      { id: "year", emoji: "📆", text: "Plus d'un an — je suis frustrée et déterminée à changer ça" },
-      { id: "years", emoji: "😤", text: "Des années — j’ai tout essayé. Je cherche LE vrai déclencheur" },
-    ],
-  },
-  {
-    id: "ready",
-    title: "Vous avez presque tout — êtes-vous prête à recevoir vos phrases ?",
-    subtitle: "Dernière étape : vos phrases personnalisées vous attendent.",
-    points: 150,
-    level: "Magnétique",
-    options: [
-      { id: "yes", emoji: "🚀", text: "Oui, absolument ! Je suis prête à tout changer dès maintenant" },
-      { id: "questions", emoji: "🤔", text: "Oui, mais j'ai encore quelques questions avant de commencer" },
-      { id: "show", emoji: "✅", text: "Oui — montrez-moi d'abord comment ça fonctionne" },
-    ],
-  },
-];
+const situationQuestion: Question = {
+  id: "situation",
+  phase: "Situation",
+  kind: "choice",
+  title: "Où en êtes-vous en ce moment ?",
+  subtitle: "Votre réponse adapte la suite du diagnostic et les phrases recommandées.",
+  options: [
+    { id: "single", label: "Je suis célibataire", detail: "Je veux créer une vraie attraction dès le départ" },
+    { id: "distant", label: "Il prend ses distances", detail: "Il répond moins, s’éloigne ou souffle le chaud et le froid" },
+    { id: "passion", label: "La passion s’est éteinte", detail: "Nous sommes ensemble, mais la complicité a disparu" },
+    { id: "ex", label: "Je veux rouvrir le lien avec mon ex", detail: "Je cherche les bons mots, sans supplier ni forcer" },
+  ],
+};
 
-export const TOTAL_POINTS = questions.reduce((sum, q) => sum + q.points, 0);
+const branchQuestions: Record<Situation, Question> = {
+  single: {
+    id: "branch", phase: "Situation", kind: "choice",
+    title: "Qu’est-ce qui se passe le plus souvent ?",
+    subtitle: "Cela nous aide à choisir le bon point de départ.",
+    options: [
+      { id: "fade", label: "Les échanges s’essoufflent vite" },
+      { id: "friendzone", label: "Je deviens la confidente, pas celle qu’il désire" },
+      { id: "choose", label: "Je n’attire pas le type d’homme que je veux" },
+      { id: "hesitate", label: "Je n’ose pas montrer mon intérêt" },
+    ],
+  },
+  distant: {
+    id: "branch", phase: "Situation", kind: "choice",
+    title: "Comment sa distance se manifeste-t-elle ?",
+    subtitle: "Le timing et le ton de vos messages dépendent de ce signal.",
+    options: [
+      { id: "slow", label: "Il répond lentement ou brièvement" },
+      { id: "cancel", label: "Il annule ou repousse nos rendez-vous" },
+      { id: "hotcold", label: "Il est proche, puis disparaît" },
+      { id: "effort", label: "C’est toujours moi qui relance" },
+    ],
+  },
+  passion: {
+    id: "branch", phase: "Situation", kind: "choice",
+    title: "Qu’est-ce qui a le plus changé entre vous ?",
+    subtitle: "Votre plan commencera par le levier le plus utile.",
+    options: [
+      { id: "routine", label: "La routine a remplacé la complicité" },
+      { id: "desire", label: "Le désir et les gestes tendres ont diminué" },
+      { id: "talk", label: "Nous parlons surtout du quotidien" },
+      { id: "priority", label: "Je ne me sens plus choisie ni prioritaire" },
+    ],
+  },
+  ex: {
+    id: "branch", phase: "Situation", kind: "choice",
+    title: "Où en est le contact avec lui ?",
+    subtitle: "La première phrase ne sera pas la même selon ce contexte.",
+    options: [
+      { id: "none", label: "Nous ne nous parlons plus" },
+      { id: "rare", label: "Quelques messages occasionnels" },
+      { id: "friendly", label: "Nous parlons, mais comme des amis" },
+      { id: "recent", label: "La rupture est encore récente" },
+    ],
+  },
+};
+
+export function getQuestions(answers: Answers): Question[] {
+  const situation = (answers.situation as Situation) || "distant";
+  return [
+    situationQuestion,
+    branchQuestions[situation],
+    {
+      id: "blocker", phase: "Blocage", kind: "choice",
+      title: "Qu’est-ce qui vous bloque le plus ?",
+      subtitle: "Soyez honnête : votre profil sera plus juste.",
+      options: [
+        { id: "fear", label: "La peur d’être rejetée", detail: "Ou de paraître trop intéressée" },
+        { id: "attraction", label: "Créer l’attraction naturellement", detail: "Sans jouer un rôle qui ne me ressemble pas" },
+        { id: "cold", label: "Comprendre sa froideur", detail: "Je ne sais pas quoi dire ni quand" },
+        { id: "invisible", label: "Me sentir invisible", detail: "Je ne suis pas traitée en priorité" },
+      ],
+    },
+    {
+      id: "intensity", phase: "Blocage", kind: "slider",
+      title: "À quel point cette situation vous pèse-t-elle ?",
+      subtitle: "Déplacez le curseur selon ce que vous ressentez aujourd’hui.",
+    },
+    {
+      id: "scenario", phase: "Blocage", kind: "scenario",
+      title: "Il vous écrit ceci. Que répondriez-vous spontanément ?",
+      subtitle: "Il n’y a pas de mauvaise réponse : cela révèle votre style actuel.",
+      message: "Désolé, j’ai été très occupé ces derniers jours. On verra cette semaine.",
+      options: [
+        { id: "chase", label: "« Tu m’as manqué… tu penses à moi parfois ? »" },
+        { id: "justify", label: "« Ce n’est pas grave, je comprends. Dis-moi quand tu seras libre. »" },
+        { id: "coldreply", label: "« D’accord. »" },
+        { id: "balanced", label: "« Pas de souci. J’ai aussi eu une semaine bien remplie — raconte-moi quand tu auras un vrai moment. »" },
+      ],
+    },
+    {
+      id: "wish", phase: "Objectif", kind: "choice",
+      title: "Si une chose pouvait changer dès demain…",
+      subtitle: "Ce serait quoi ? Votre objectif orientera votre plan de 7 jours.",
+      options: [
+        { id: "think", label: "Qu’il pense davantage à moi" },
+        { id: "desire", label: "Qu’il me désire et cherche ma présence" },
+        { id: "commit", label: "Qu’il s’engage plus clairement" },
+        { id: "priority", label: "Qu’il me traite en priorité" },
+      ],
+    },
+    {
+      id: "duration", phase: "Objectif", kind: "choice",
+      title: "Depuis combien de temps vivez-vous cela ?",
+      subtitle: "La durée change le rythme recommandé : douceur, relance ou repositionnement.",
+      options: [
+        { id: "weeks", label: "Quelques semaines" },
+        { id: "months", label: "Quelques mois" },
+        { id: "year", label: "Plus d’un an" },
+        { id: "years", label: "Plusieurs années" },
+      ],
+    },
+    {
+      id: "style", phase: "Profil", kind: "choice",
+      title: "Quel ton vous ressemble le plus ?",
+      subtitle: "Vos phrases doivent sonner comme vous, pas comme un texte récité.",
+      options: [
+        { id: "soft", label: "Doux et rassurant" },
+        { id: "playful", label: "Léger et taquin" },
+        { id: "direct", label: "Clair et direct" },
+        { id: "mysterious", label: "Discret, avec une part de mystère" },
+      ],
+    },
+    {
+      id: "ready", phase: "Profil", kind: "choice",
+      title: "Êtes-vous prête à découvrir votre profil ?",
+      subtitle: "Dernière étape avant votre diagnostic personnalisé.",
+      options: [
+        { id: "yes", label: "Oui, montrez-moi mon profil" },
+        { id: "curious", label: "Oui, je veux d’abord comprendre comment ça marche" },
+        { id: "careful", label: "Oui, mais je veux avancer à mon rythme" },
+      ],
+    },
+  ];
+}
 
 export const intro = {
-  eyebrow: "Le protocole du Loop Dopaminergique",
-  titleLead: "Une phrase découverte par hasard.",
-  titleTail: "Il ne pensera plus qu'à vous.",
-  sub: "Répondez à 5 questions et découvrez vos phrases personnalisées — de manière naturelle et discrète.",
-  cta: "Révéler mes phrases secrètes",
-  meta: "5 questions · moins de 2 minutes",
+  eyebrow: "Diagnostic relationnel personnalisé",
+  titleLead: "Les bons mots changent",
+  titleTail: "la dynamique.",
+  sub: "Répondez à 9 questions et découvrez votre profil, votre principal blocage et les phrases adaptées à votre situation.",
+  cta: "Commencer mon diagnostic",
+  meta: "9 questions · environ 2 minutes · sans inscription",
 };
 
-// Texto do resultado muda conforme as respostas da pessoa.
-export const situationResult: Record<string, string> = {
-  single: "Vous voulez attirer l'homme qui vous correspond — et poser dès le départ les bonnes bases.",
-  distant: "Il garde ses distances : les bons mots peuvent changer la dynamique sans jouer un rôle.",
-  passion: "La passion s'est éteinte : retrouver la complicité commence souvent par quelques phrases justes.",
-  ex: "Vous voulez reconquérir votre ex : tout se joue dans la manière de rouvrir la conversation.",
+export const feedbackByQuestion: Record<string, { title: string; text: string }> = {
+  situation: {
+    title: "Votre point de départ est clair",
+    text: "La suite du quiz s’adapte maintenant à votre situation, au lieu de vous donner un résultat générique.",
+  },
+  blocker: {
+    title: "Votre blocage principal se dessine",
+    text: "Ce n’est pas seulement une question de phrase : le ton, le timing et ce que vous évitez de dire comptent autant.",
+  },
+  scenario: {
+    title: "Votre style de réponse est identifié",
+    text: "Votre profil tiendra compte de votre réflexe actuel pour vous proposer une formulation plus juste, sans vous faire jouer un personnage.",
+  },
+  duration: {
+    title: "Le rythme de votre plan est défini",
+    text: "Selon la durée de la situation, la relance doit être progressive ou plus affirmée. Votre plan de 7 jours en tiendra compte.",
+  },
 };
 
-export const blockerResult: Record<string, string> = {
-  fear: "Votre frein principal est la peur d'être rejetée. Les phrases sont pensées pour vous exprimer sans en faire trop.",
-  attraction: "Votre frein principal est de ne pas savoir créer l'attraction naturellement. Vous recevez des phrases prêtes à l'emploi.",
-  cold: "Sa froideur vous déroute. Vous apprendrez quoi dire (et quand) pour relancer l'échange.",
-  invisible: "Vous vous sentez invisible. Les phrases vous aident à poser vos attentes avec clarté et douceur.",
+export const situationLabels: Record<string, string> = {
+  single: "Créer une attraction dès le départ",
+  distant: "Réveiller l’intérêt malgré la distance",
+  passion: "Retrouver complicité et désir",
+  ex: "Rouvrir le lien avec justesse",
 };
 
-export const howItWorks = [
-  { title: "Vous répondez au quiz", text: "Votre situation et votre frein principal orientent les phrases à utiliser en priorité." },
-  { title: "Vous accédez à la plateforme", text: "Les phrases sont organisées par situation, avec des bonus exclusifs. L'accès arrive par e-mail dans la minute qui suit le paiement." },
-  { title: "Vous appliquez pas à pas", text: "Un guide d'application vous accompagne : quoi dire, et dans quel contexte." },
+export const blockerLabels: Record<string, string> = {
+  fear: "La peur d’être rejetée ou de trop en faire",
+  attraction: "Créer l’attraction sans forcer",
+  cold: "Savoir quoi dire face à sa froideur",
+  invisible: "Reprendre une place claire et respectée",
+};
+
+export const wishLabels: Record<string, string> = {
+  think: "Occuper davantage ses pensées",
+  desire: "Réveiller son désir et son envie de vous voir",
+  commit: "Obtenir un engagement plus clair",
+  priority: "Être traitée en priorité",
+};
+
+export const styleLabels: Record<string, string> = {
+  soft: "doux et rassurant",
+  playful: "léger et taquin",
+  direct: "clair et direct",
+  mysterious: "discret et intrigant",
+};
+
+export const phrasePreview: Record<string, string> = {
+  single: "« J’aime les conversations qui laissent une petite question en suspens… la tienne en fait partie. »",
+  distant: "« Je te laisse à ta semaine. Quand tu auras un vrai moment, j’aurai quelque chose à te raconter. »",
+  passion: "« Ce soir, je ne veux pas parler de notre journée. Je veux retrouver ce regard que tu avais pour moi. »",
+  ex: "« Je suis retombée sur un souvenir qui m’a fait sourire. Je te le raconterai peut-être un jour. »",
+};
+
+export const modules = [
+  { title: "Phrases par situation", text: "Des formulations classées selon votre contexte : distance, rupture, routine ou nouvelle rencontre." },
+  { title: "Réponses selon sa réaction", text: "Quoi répondre s’il se rapproche, reste vague, plaisante ou met du temps à revenir." },
+  { title: "Timing et ton", text: "Quand envoyer, quand attendre et comment garder un ton naturel, sans pression." },
+  { title: "Erreurs à éviter", text: "Les messages qui ferment la conversation ou vous placent en position d’attente." },
+  { title: "Plan d’application 7 jours", text: "Une progression simple pour appliquer les phrases pas à pas, à votre rythme." },
 ];
 
 export const testimonials = [
   {
-    name: "Claire Bernard",
-    rating: 5,
-    text: "Le contenu est simple à comprendre et facile à mettre en pratique. Je recommande vivement !",
+    name: "Claire B.", rating: 5,
+    text: "Le contenu est simple à comprendre et facile à mettre en pratique. Les exemples m’ont aidée à formuler ce que je n’arrivais pas à dire.",
     image: "vffXlR0644803.jpeg",
   },
   {
-    name: "Sophie Martin",
-    rating: 5,
-    text: "Honnêtement, je ne m’attendais pas à un tel résultat. Après avoir appliqué les conseils du programme, j’ai remarqué un changement dans son comportement en seulement quelques jours. Il est devenu beaucoup plus attentif et m’écrivait plus souvent.",
+    name: "Sophie M.", rating: 5,
+    text: "J’ai surtout apprécié le ton : pas de phrases agressives ni de jeux compliqués. Cela m’a aidée à reprendre confiance dans mes messages.",
     image: "PtfYJy0644803.jpeg",
   },
   {
-    name: "Lucie Girard",
-    rating: 4,
-    text: "Ce programme a complètement changé ma façon de communiquer avec les hommes. J'ai commencé à voir des résultats très rapidement. Il est devenu beaucoup plus investi dans notre relation.",
+    name: "Lucie G.", rating: 4,
+    text: "Le programme m’a donné des repères concrets pour communiquer plus calmement et arrêter de relancer sans réfléchir.",
     image: "zLDJzl0644803.jpeg",
   },
 ];
@@ -161,27 +259,29 @@ export const proofImages = [
   "xmfKlh8077607.png",
 ];
 
-export const faq: { q: string; a: string; needsClaims?: boolean }[] = [
+export const faq = [
   {
-    q: "D'où vient ce programme ? Qui l'a créé ?",
-    a: claims.authorBio,
-    needsClaims: true,
+    q: "Qu’est-ce que je reçois exactement ?",
+    a: "Un accès immédiat au programme Phrases de l’Obsession : phrases organisées par situation, réponses selon sa réaction, conseils de timing et de ton, erreurs à éviter et plan d’application sur 7 jours. L’accès est envoyé par e-mail après confirmation du paiement.",
   },
   {
-    q: "Est-ce que ça va fonctionner pour ma situation ?",
-    a: "Le programme est organisé par situation : célibataire, en couple, relation à distance ou envie de reconquérir un ex. Vous avez 15 jours pour l'essayer — remboursement intégral si vous n'êtes pas satisfaite.",
+    q: "Est-ce adapté à ma situation ?",
+    a: "Le programme couvre plusieurs contextes : nouvelle rencontre, homme distant, couple en perte de complicité et reprise de contact avec un ex. Votre résultat de quiz indique par où commencer.",
   },
   {
-    q: "Qu'est-ce que je vais recevoir exactement ?",
-    a: "Un accès immédiat à la plateforme VIP avec le programme complet, les phrases organisées par situation, tous les bonus exclusifs et le guide d'application pas-à-pas. L'accès arrive par e-mail en moins d'une minute après le paiement.",
+    q: "Dois-je jouer un rôle ou manipuler l’autre ?",
+    a: "Non. L’objectif est de communiquer avec plus de clarté, de calme et de justesse, tout en respectant vos limites et celles de l’autre personne. Aucun résultat relationnel ne peut être garanti.",
+  },
+  {
+    q: "Comment se passe le paiement ?",
+    a: "Le paiement est traité sur la page sécurisée Hotmart. Les moyens de paiement disponibles sont affichés au checkout selon votre pays. Vous recevez ensuite vos accès par e-mail.",
   },
   {
     q: "Y a-t-il une garantie ?",
-    a: "Oui — garantie inconditionnelle de 15 jours. Si vous n'êtes pas satisfaite, quelle qu'en soit la raison, contactez-nous et nous vous remboursons intégralement.",
+    a: "Oui. Vous disposez de 7 jours après l’achat pour demander un remboursement selon les conditions affichées au checkout Hotmart.",
   },
   {
-    q: "Combien de temps avant de voir des résultats ?",
-    a: claims.resultsTiming,
-    needsClaims: true,
+    q: "Est-ce un accompagnement thérapeutique ?",
+    a: "Non. Il s’agit d’un contenu éducatif sur la communication relationnelle. Il ne remplace pas un avis médical, psychologique ou thérapeutique.",
   },
 ];
