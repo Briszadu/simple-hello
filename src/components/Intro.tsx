@@ -23,7 +23,7 @@ export default function Intro({ onStart }: { onStart: () => void }) {
     <main data-quiz-screen="intro" className="mx-auto flex min-h-[100svh] w-full max-w-md flex-col px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-8">
       <div className="animate-fade-up text-center">
         <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-gold/25 bg-white/[0.04] py-1.5 pl-1.5 pr-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-wine to-wine-dark font-display text-sm font-bold text-white" aria-hidden>CL</span>
+          <img src="/camille-avatar.svg" alt="Camille Laurent" className="h-9 w-9 shrink-0 rounded-full object-cover" width={36} height={36} />
           <span className="text-left">
             <span className="block text-xs font-bold text-cream">Camille Laurent</span>
             <span className="block text-[10px] uppercase tracking-[.16em] text-cream/50">Phrases de l’Obsession</span>
