@@ -5,7 +5,7 @@ import {
 } from "@/data/content";
 import { getCheckoutUrl } from "@/lib/checkout";
 import { buildProfile } from "@/lib/profile";
-import { ArrowRight, Check, Chevron, Lock, Message, Shield, Rose, Star } from "./Icons";
+import { ArrowRight, Check, Chevron, Lock, Message, Shield, Rose, Star, Unlock } from "./Icons";
 import ProofCarousel from "./ProofCarousel";
 
 type Props = { answers: Answers; onRestart: () => void };
@@ -273,12 +273,23 @@ export default function Result({ answers, onRestart }: Props) {
         <div className="glass mt-5 p-5">
           <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-gold"><Message className="h-4 w-4" /> Aperçu adapté à votre situation</p>
           <blockquote className="mt-4 font-display text-[1.45rem] italic leading-snug text-cream">{phrasePreview[situation]}</blockquote>
-          <div className="mt-5 space-y-2" aria-label="Contenu débloqué dans le programme">
-            {["La phrase de relance si sa réponse reste vague", "La réponse à envoyer s’il se rapproche", "Le message à éviter dans votre situation"].map((item) => (
-              <p key={item} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-cream/60">
-                <Lock className="h-4 w-4 shrink-0 text-gold" /><span className="select-none blur-[1.5px]">{item}</span>
-              </p>
-            ))}
+          <div className="relative mt-5">
+            <div className="space-y-2" aria-label="Contenu débloqué dans le programme">
+              {["La phrase de relance si sa réponse reste vague", "La réponse à envoyer s’il se rapproche", "Le message à éviter dans votre situation"].map((item) => (
+                <p key={item} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-cream/60">
+                  <Lock className="h-4 w-4 shrink-0 text-gold" /><span className="select-none blur-[1.5px]">{item}</span>
+                </p>
+              ))}
+            </div>
+            <a
+              href={getCheckoutUrl()}
+              data-checkout-cta="true"
+              className="locked-phrases-cta checkout-cta"
+              aria-label="Débloquer les phrases dans le programme"
+            >
+              <Unlock className="h-4 w-4 shrink-0 text-gold-light" />
+              Débloquer les phrases
+            </a>
           </div>
         </div>
       </section>

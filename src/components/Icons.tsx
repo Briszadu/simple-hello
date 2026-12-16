@@ -7,6 +7,7 @@ export const Check = ({ className }: P) => (<svg {...base} className={className}
 export const Shield = ({ className }: P) => (<svg {...base} className={className}><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>);
 export const Chevron = ({ className }: P) => (<svg {...base} className={className}><path d="M6 9l6 6 6-6" /></svg>);
 export const Lock = ({ className }: P) => (<svg {...base} className={className}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>);
+export const Unlock = ({ className }: P) => (<svg {...base} className={className}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 7.8-1.2" /></svg>);
 export const Rose = ({ className }: P) => (
   <svg {...base} className={className} strokeWidth={1.7}>
     <path d="M12 2.8c3.3 0 5.7 2.3 5.7 5.4 0 3.5-2.6 6-5.7 6s-5.7-2.5-5.7-6c0-3.1 2.4-5.4 5.7-5.4Z" />
