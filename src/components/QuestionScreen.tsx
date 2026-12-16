@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Question } from "@/data/content";
-import { ArrowRight, Check } from "./Icons";
+import { ArrowRight, Check, Chevron, Message } from "./Icons";
 
 type Props = {
   question: Question;
@@ -11,6 +11,8 @@ type Props = {
 export default function QuestionScreen({ question, selected, onSelect }: Props) {
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
   const [intensity, setIntensity] = useState(() => Number(selected || 6));
+  const [messageExpanded, setMessageExpanded] = useState(true);
+  const isScenario = question.kind === "scenario" && Boolean(question.message);
   const locked = pendingSelection !== null;
   const displayedSelection = pendingSelection ?? selected;
 
@@ -21,21 +23,15 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
   };
 
   return (
-    <main data-quiz-question={question.id} className="mx-auto w-full max-w-md px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5">
+    <main
+      data-quiz-question={question.id}
+      className={`mx-auto w-full max-w-md px-5 pt-5 ${isScenario ? "pb-[calc(11rem+env(safe-area-inset-bottom))]" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]"}`}
+    >
       <div className="animate-fade-up">
         <p className="eyebrow">{question.phase}</p>
-        <h1 className="mt-3 text-[1.9rem] sm:text-4xl">{question.title}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-cream/65">{question.subtitle}</p>
+        <h1 className={`mt-2.5 ${isScenario ? "text-[1.68rem] leading-[1.08] sm:text-[2rem]" : "text-[1.9rem] sm:text-4xl"}`}>{question.title}</h1>
+        <p className={`${isScenario ? "mt-2" : "mt-3"} text-sm leading-relaxed text-cream/65`}>{question.subtitle}</p>
       </div>
-
-      {question.kind === "scenario" && question.message && (
-        <section className="glass mt-7 animate-fade-up p-4" aria-label="Message reçu">
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-[.18em] text-gold">Message reçu</p>
-          <div className="max-w-[88%] rounded-2xl rounded-bl-md bg-white/[0.08] px-4 py-3 text-[15px] leading-relaxed text-cream/90">
-            {question.message}
-          </div>
-        </section>
-      )}
 
       {question.kind === "slider" ? (
         <section className="glass mt-8 animate-fade-up p-5">
@@ -67,7 +63,7 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
           </button>
         </section>
       ) : (
-        <div role="radiogroup" aria-label={question.title} className="mt-7 flex flex-col gap-3">
+        <div role="radiogroup" aria-label={question.title} className={`${isScenario ? "mt-5 gap-2.5" : "mt-7 gap-3"} flex flex-col`}>
           {question.options?.map((option, index) => {
             const isSelected = displayedSelection === option.id;
             return (
@@ -79,7 +75,7 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
                 tabIndex={locked ? -1 : 0}
                 onClick={() => choose(option.id)}
                 style={{ animationDelay: `${70 + index * 60}ms` }}
-                className={`btn-option animate-fade-up flex min-h-[64px] w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition active:scale-[.985] ${locked ? "cursor-default" : ""} ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
+                className={`btn-option animate-fade-up flex w-full items-center gap-3 rounded-2xl border px-4 text-left transition active:scale-[.985] ${isScenario ? "min-h-[58px] py-3" : "min-h-[64px] py-3.5"} ${locked ? "cursor-default" : ""} ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
               >
                 <span className="flex-1">
                   <span className="block text-[15px] font-semibold leading-snug">{option.label}</span>
@@ -92,6 +88,33 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
             );
           })}
         </div>
+      )}
+
+      {isScenario && question.message && (
+        <aside
+          aria-label="Message reçu"
+          className={`floating-message fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 overflow-hidden rounded-3xl rounded-bl-md border border-gold/25 bg-[#171017]/95 shadow-[0_18px_50px_rgba(0,0,0,.55),0_0_0_1px_rgba(255,255,255,.04)] backdrop-blur-md transition-[width] duration-300 ${messageExpanded ? "w-[min(20rem,calc(100vw-2rem))]" : "w-auto"}`}
+        >
+          <button
+            type="button"
+            onClick={() => setMessageExpanded((expanded) => !expanded)}
+            aria-expanded={messageExpanded}
+            aria-controls="scenario-message"
+            aria-label={messageExpanded ? "Réduire le message reçu" : "Afficher le message reçu"}
+            className="flex min-h-11 w-full items-center gap-2.5 px-3.5 py-2.5 text-left"
+          >
+            <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-light">
+              <Message className="h-4 w-4" />
+            </span>
+            <span className="flex-1 text-[10px] font-bold uppercase tracking-[.18em] text-gold">Message reçu</span>
+            <Chevron className={`h-4 w-4 shrink-0 text-cream/55 transition-transform duration-300 ${messageExpanded ? "rotate-180" : ""}`} />
+          </button>
+          {messageExpanded && (
+            <div id="scenario-message" className="px-4 pb-4 pt-0.5">
+              <p className="text-[14px] leading-relaxed text-cream/90">{question.message}</p>
+            </div>
+          )}
+        </aside>
       )}
     </main>
   );

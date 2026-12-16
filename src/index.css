@@ -73,6 +73,7 @@
     will-change: transform, filter;
   }
   .app-demo-screen { animation: appScreenIn .45s ease-out both; }
+  .floating-message { animation: floatingMessageIn .45s cubic-bezier(.16,1,.3,1) both; }
   .glass {
     @apply rounded-2xl border border-white/10 bg-white/[0.045] backdrop-blur-sm;
     box-shadow: 0 2px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
@@ -164,6 +165,11 @@
 @keyframes appScreenIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatingMessageIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
