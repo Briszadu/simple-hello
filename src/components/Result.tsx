@@ -11,9 +11,13 @@ import ProofCarousel from "./ProofCarousel";
 type Props = { answers: Answers; onRestart: () => void };
 type LegalKind = "privacy" | "terms" | "support";
 
+function emitCheckoutClick() {
+  window.dispatchEvent(new CustomEvent("quiz:funnel", { detail: { name: "checkout_click" } }));
+}
+
 function Cta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <a href={getCheckoutUrl()} data-checkout-cta="true" className={`btn-primary checkout-cta ${className}`}>
+    <a href={getCheckoutUrl()} onClick={emitCheckoutClick} data-checkout-cta="true" className={`btn-primary checkout-cta ${className}`}>
       {children}<ArrowRight className="btn-arrow h-5 w-5" />
     </a>
   );
@@ -283,6 +287,7 @@ export default function Result({ answers, onRestart }: Props) {
             </div>
             <a
               href={getCheckoutUrl()}
+              onClick={emitCheckoutClick}
               data-checkout-cta="true"
               className="locked-phrases-cta checkout-cta"
               aria-label="Débloquer les phrases dans le programme"
@@ -408,7 +413,7 @@ export default function Result({ answers, onRestart }: Props) {
         style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
         aria-hidden={!showSticky}
       >
-        <a href={getCheckoutUrl()} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" className="btn-primary checkout-cta mx-auto !min-h-[50px] max-w-md !py-3">
+        <a href={getCheckoutUrl()} onClick={emitCheckoutClick} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" className="btn-primary checkout-cta mx-auto !min-h-[50px] max-w-md !py-3">
           Accéder pour {offer.price}<ArrowRight className="btn-arrow h-5 w-5" />
         </a>
       </div>
