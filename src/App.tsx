@@ -37,9 +37,12 @@ export default function App() {
 
   useEffect(() => {
     save({ version: 2, screen, answers });
+  }, [screen, answers]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0 });
     emitQuizEvent("screen_view", { screen });
-  }, [screen, answers]);
+  }, [screen]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -66,10 +69,12 @@ export default function App() {
     if (question.id === "situation" && answers.situation !== value) delete nextAnswers.branch;
     setState((state) => ({ ...state, answers: nextAnswers }));
     emitQuizEvent("question_answer", { question: question.id, step: index + 1 });
+    window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => go(nextAfterQuestion(index)), 420);
   };
 
   const back = () => {
+    window.clearTimeout(timer.current);
     if (screen.startsWith("f")) return go(`q${index}` as Screen);
     if (index === 0) return go("intro");
     const previous = questions[index - 1];
@@ -86,7 +91,7 @@ export default function App() {
           onContinue={() => go(index + 1 < questions.length ? (`q${index + 1}` as Screen) : "analyzing")}
         />
       ) : (
-        <QuestionScreen key={`${question.id}-${answers.situation || "none"}`} question={question} selected={answers[question.id]} onSelect={select} />
+        <QuestionScreen key={question.id === "branch" ? `branch-${answers.situation || "none"}` : question.id} question={question} selected={answers[question.id]} onSelect={select} />
       )}
     </>
   );

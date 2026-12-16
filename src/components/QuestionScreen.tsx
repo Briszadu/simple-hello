@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Question } from "@/data/content";
 import { ArrowRight, Check } from "./Icons";
 
@@ -9,17 +9,14 @@ type Props = {
 };
 
 export default function QuestionScreen({ question, selected, onSelect }: Props) {
-  const [locked, setLocked] = useState(false);
+  const [pendingSelection, setPendingSelection] = useState<string | null>(null);
   const [intensity, setIntensity] = useState(() => Number(selected || 6));
-
-  useEffect(() => {
-    setLocked(false);
-    setIntensity(Number(selected || 6));
-  }, [question.id, selected]);
+  const locked = pendingSelection !== null;
+  const displayedSelection = pendingSelection ?? selected;
 
   const choose = (id: string) => {
     if (locked) return;
-    setLocked(true);
+    setPendingSelection(id);
     onSelect(id);
   };
 
@@ -65,23 +62,24 @@ export default function QuestionScreen({ question, selected, onSelect }: Props) 
           <div className="mt-2 flex justify-between text-[11px] font-semibold text-cream/45">
             <span>0 · légère</span><span>10 · très forte</span>
           </div>
-          <button onClick={() => choose(String(intensity))} disabled={locked} className="btn-primary mt-7 disabled:opacity-60">
+          <button onClick={() => choose(String(intensity))} aria-disabled={locked} tabIndex={locked ? -1 : 0} className={`btn-primary mt-7 ${locked ? "opacity-60" : ""}`}>
             Continuer<ArrowRight className="btn-arrow h-5 w-5" />
           </button>
         </section>
       ) : (
         <div role="radiogroup" aria-label={question.title} className="mt-7 flex flex-col gap-3">
           {question.options?.map((option, index) => {
-            const isSelected = selected === option.id && locked;
+            const isSelected = displayedSelection === option.id;
             return (
               <button
                 key={option.id}
                 role="radio"
-                aria-checked={selected === option.id}
-                disabled={locked}
+                aria-checked={isSelected}
+                aria-disabled={locked}
+                tabIndex={locked ? -1 : 0}
                 onClick={() => choose(option.id)}
                 style={{ animationDelay: `${70 + index * 60}ms` }}
-                className={`btn-option flex min-h-[64px] w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition active:scale-[.985] disabled:cursor-default ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
+                className={`btn-option animate-fade-up flex min-h-[64px] w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition active:scale-[.985] ${locked ? "cursor-default" : ""} ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
               >
                 <span className="flex-1">
                   <span className="block text-[15px] font-semibold leading-snug">{option.label}</span>

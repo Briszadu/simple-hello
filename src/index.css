@@ -58,11 +58,10 @@
     animation: ctaShine 2.8s ease-in-out infinite;
   }
   .btn-secondary:hover { background-color: rgba(201,145,42,.12); filter: brightness(1.06); }
-  .btn-option {
+  .btn-option.animate-fade-up {
     animation: fadeUp .5s cubic-bezier(.16,1,.3,1) both, optionGlow 3.6s ease-in-out infinite;
     will-change: box-shadow;
   }
-  .btn-option:disabled { animation: none; }
   .btn-arrow {
     flex-shrink: 0;
     animation: arrowNudge 1.6s ease-in-out infinite;
