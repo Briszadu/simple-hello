@@ -12,7 +12,7 @@ type Screen = "intro" | "analyzing" | "result" | `q${number}` | `f${number}`;
 
 function initial(): { screen: Screen; answers: Answers } {
   const saved = load();
-  if (!saved) return { screen: "intro", answers: {} };
+  if (!saved) return { screen: "q0", answers: {} };
   const questions = getQuestions(saved.answers);
   let screen = saved.screen as Screen;
   if (screen === "analyzing") screen = "result";
@@ -62,7 +62,7 @@ export default function App() {
     return <Intro onStart={() => { emitQuizEvent("quiz_start", {}); go("q0"); }} />;
   }
   if (screen === "analyzing") return <Analyzing answers={answers} onDone={() => go("result")} />;
-  if (screen === "result") return <Result answers={answers} onRestart={() => setState({ screen: "intro", answers: {} })} />;
+  if (screen === "result") return <Result answers={answers} onRestart={() => setState({ screen: "q0", answers: {} })} />;
 
   const index = Number(screen.slice(1));
   const question = questions[index];
