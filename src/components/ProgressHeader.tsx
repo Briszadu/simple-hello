@@ -1,4 +1,3 @@
-import { ArrowLeft } from "./Icons";
 
 type Props = { step: number; total: number; phase: string; onBack?: () => void };
 
@@ -9,11 +8,6 @@ export default function ProgressHeader({ step, total, phase, onBack }: Props) {
     <header className="sticky top-0 z-30 border-b border-white/10 bg-ink/85 backdrop-blur-md">
       <div className="mx-auto w-full max-w-md px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
         <div className="flex items-center gap-3">
-          {onBack ? (
-            <button onClick={onBack} aria-label="Question précédente" className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-cream/70 transition hover:bg-white/5 hover:text-cream">
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-          ) : <span className="w-2" />}
           <div className="min-w-0 flex-1">
             <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[.18em]">
               <span className="text-gold/90">Étape {step}/{total}</span>
