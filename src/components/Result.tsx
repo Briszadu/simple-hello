@@ -87,31 +87,57 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
   }, [inView, reducedMotion, screens.length]);
 
   return (
-    <div ref={rootRef} className="mx-auto w-full max-w-[250px]">
+    <div ref={rootRef} className="mx-auto w-full max-w-[280px]">
       <div
-        className="mx-auto w-full rounded-[2rem] border border-white/15 bg-black p-2 shadow-[0_20px_50px_rgba(0,0,0,.5)]"
+        className="relative mx-auto w-full rounded-[3rem] bg-gradient-to-b from-[#4a4a52] via-[#1c1c22] to-[#3a3a42] p-[10px] shadow-[0_30px_70px_rgba(0,0,0,.65),inset_0_1px_1px_rgba(255,255,255,.35)]"
         role="img"
-        aria-label="Aperçu simplifié du programme : son message, la phrase recommandée et le plan de 7 jours"
+        aria-label="Aperçu du programme sur un téléphone : son message, la phrase recommandée et le plan de 7 jours"
       >
-        <div className="flex h-[360px] flex-col rounded-[1.65rem] bg-gradient-to-b from-[#1a0710] to-night px-5 py-5" aria-hidden>
-          <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-white/20" />
+        <div aria-hidden className="absolute -left-[2px] top-28 h-10 w-[3px] rounded-l bg-[#55555f]" />
+        <div aria-hidden className="absolute -left-[2px] top-44 h-14 w-[3px] rounded-l bg-[#55555f]" />
+        <div aria-hidden className="absolute -right-[2px] top-36 h-16 w-[3px] rounded-r bg-[#55555f]" />
+        <div className="relative flex h-[520px] flex-col overflow-hidden rounded-[2.55rem] bg-[#0b0b10]">
+          <div aria-hidden className="absolute left-1/2 top-2 z-20 h-[26px] w-24 -translate-x-1/2 rounded-full bg-black ring-1 ring-white/5">
+            <span className="absolute right-3 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#1d2a4a]" />
+          </div>
+          <div aria-hidden className="flex items-center justify-between px-7 pt-3 text-[11px] font-semibold text-white">
+            <span>21:47</span>
+            <span className="flex items-center gap-1.5">
+              <span className="flex items-end gap-[2px]"><i className="block h-1.5 w-[3px] rounded bg-white" /><i className="block h-2 w-[3px] rounded bg-white" /><i className="block h-2.5 w-[3px] rounded bg-white" /><i className="block h-3 w-[3px] rounded bg-white/40" /></span>
+              <span className="ml-1 flex h-[11px] w-6 items-center rounded-[3px] border border-white/50 p-[2px]"><span className="h-full w-3/4 rounded-[1px] bg-white" /></span>
+            </span>
+          </div>
 
-          <div key={step} className="app-demo-screen flex min-h-0 flex-1 flex-col pt-7">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-[9px] font-bold uppercase tracking-[.2em] text-gold">{screen.eyebrow}</p>
-              <Rose className="h-5 w-5 shrink-0 text-gold-light" />
+          <div aria-hidden className="mt-3 flex items-center gap-3 border-b border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur">
+            <span className="text-lg leading-none text-[#0a84ff]">‹</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#8e8e93] to-[#48484a] text-[13px] font-bold text-white">L</span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[13px] font-semibold text-white">Lui</span>
+              <span className="block text-[10px] text-white/45">en ligne il y a 2 h</span>
+            </span>
+            <span className="text-[15px] text-[#0a84ff]">☎</span>
+          </div>
+
+          <div key={step} className="app-demo-screen flex min-h-0 flex-1 flex-col px-4 pb-4 pt-4" aria-hidden>
+            <p className="text-center text-[10px] font-medium text-white/40">Aujourd’hui 21:47</p>
+            <p className="mt-3 text-[9px] font-bold uppercase tracking-[.2em] text-gold">{screen.eyebrow}</p>
+            <p className="mt-1 font-display text-[1.3rem] font-bold leading-tight text-cream">{screen.title}</p>
+
+            <div className="mt-5 max-w-[86%] self-start rounded-[20px] rounded-bl-md bg-[#26262c] px-4 py-3 shadow-sm">
+              <p className="text-[13px] leading-relaxed text-white/92">{screen.body}</p>
             </div>
+            <p className="mt-2 pl-1 text-[11px] leading-relaxed text-cream/55">{screen.note}</p>
 
-            <p className="mt-3 font-display text-[1.35rem] font-bold leading-tight text-cream">{screen.title}</p>
-
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.055] p-4">
-              <p className="text-[13px] italic leading-relaxed text-cream/90">{screen.body}</p>
-              <p className="mt-3 text-[11px] leading-relaxed text-cream/50">{screen.note}</p>
-            </div>
-
-            <div className="mt-auto flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-wine to-wine-dark px-4 text-[12px] font-bold text-white">
-              {screen.button}
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            <div className="mt-auto">
+              <div className="mb-3 ml-auto max-w-[78%] rounded-[20px] rounded-br-md bg-gradient-to-b from-[#0a84ff] to-[#0066d6] px-4 py-2.5 text-right shadow-sm">
+                <p className="text-[12px] font-medium text-white">{screen.button}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-lg leading-none text-white/70">+</span>
+                <span className="flex h-9 flex-1 items-center rounded-full border border-white/15 px-3.5 text-[12px] text-white/35">Message…</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0a84ff] text-[13px] font-bold text-white">↑</span>
+              </div>
+              <div className="mx-auto mt-3 h-1 w-28 rounded-full bg-white/70" />
             </div>
           </div>
         </div>
