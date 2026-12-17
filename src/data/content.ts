@@ -165,10 +165,10 @@ export function getQuestions(answers: Answers): Question[] {
 
 export const intro = {
   eyebrow: "Diagnostic relationnel personnalisé",
-  titleLead: "Les bons mots changent",
-  titleTail: "la dynamique.",
-  sub: "Répondez à 9 questions et découvrez votre profil, votre principal blocage et les phrases adaptées à votre situation.",
-  cta: "Commencer mon diagnostic",
+  titleLead: "Il t’ignore ?",
+  titleTail: "Découvre la phrase à envoyer.",
+  sub: "Réponds à 9 questions et découvre ton profil, ton principal blocage et la première phrase adaptée à ta situation.",
+  cta: "Découvrir ma première phrase",
   meta: "9 questions · environ 2 minutes",
 };
 
