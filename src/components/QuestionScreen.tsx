@@ -12,7 +12,6 @@ type Props = {
 
 export default function QuestionScreen({ question, selected, answers, onSelect, onNames }: Props) {
   const [name, setName] = useState(answers?.name || "");
-  const [hisName, setHisName] = useState(answers?.hisName || "");
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
   const [intensity, setIntensity] = useState(() => Number(selected || 6));
   const [messageExpanded, setMessageExpanded] = useState(true);
@@ -41,9 +40,7 @@ export default function QuestionScreen({ question, selected, answers, onSelect, 
         <section className="glass mt-8 animate-fade-up p-5">
           <label className="block text-sm font-semibold text-cream" htmlFor="her-name">Ton prénom</label>
           <input id="her-name" autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. : Camille" className="mt-2 min-h-[52px] w-full rounded-xl border border-white/15 bg-black/30 px-4 text-cream placeholder:text-cream/35" />
-          <label className="mt-5 block text-sm font-semibold text-cream" htmlFor="his-name">Son prénom</label>
-          <input id="his-name" value={hisName} onChange={(e) => setHisName(e.target.value)} placeholder="Ex. : Hugo" className="mt-2 min-h-[52px] w-full rounded-xl border border-white/15 bg-black/30 px-4 text-cream placeholder:text-cream/35" />
-          <button onClick={() => onNames?.(name.trim(), hisName.trim())} disabled={!name.trim() || !hisName.trim()} className="btn-primary mt-7 disabled:opacity-50">
+          <button onClick={() => onNames?.(name.trim(), "")} disabled={!name.trim()} className="btn-primary mt-7 disabled:opacity-50">
             Continuer<ArrowRight className="btn-arrow h-5 w-5" />
           </button>
         </section>
