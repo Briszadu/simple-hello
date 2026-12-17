@@ -299,11 +299,19 @@ export default function Result({ answers, onRestart }: Props) {
               href={getCheckoutUrl()}
               onClick={emitCheckoutClick}
               data-checkout-cta="true"
-              className="locked-phrases-cta checkout-cta"
-              aria-label="Débloquer les phrases dans le programme"
+              className="locked-phrases-cta checkout-cta !px-3.5 !py-2.5"
+              aria-label={`Débloquer les 47 phrases pour ${offer.price}, ancien prix ${offer.anchorPrice}`}
             >
-              <Unlock className="h-4 w-4 shrink-0 text-gold-light" />
-              Débloquer les phrases
+              <span aria-hidden="true" className="flex flex-col items-center gap-1 leading-none">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <Unlock className="h-4 w-4 shrink-0 text-gold-light" />
+                  <span>Débloquer les 47 phrases</span>
+                </span>
+                <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+                  <s className="text-[11px] font-semibold text-cream/50 decoration-cream/40 decoration-2">{offer.anchorPrice}</s>
+                  <span className="text-[14px] text-gold-light">{offer.price}</span>
+                </span>
+              </span>
             </a>
           </div>
         </div>
