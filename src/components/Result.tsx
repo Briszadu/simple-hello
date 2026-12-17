@@ -238,7 +238,7 @@ export default function Result({ answers, onRestart }: Props) {
     if (!element) return;
     let past = false;
     let inView = false;
-    const update = () => setShowSticky(past && !inView);
+    const update = () => setShowSticky((current) => { const next = past && !inView; return current === next ? current : next; });
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: 0.12 });
     observer.observe(element);
     const onScroll = () => { past = window.scrollY > 520; update(); };
@@ -248,7 +248,7 @@ export default function Result({ answers, onRestart }: Props) {
   }, []);
 
   return (
-    <main data-quiz-screen="result" className={`mx-auto w-full max-w-md px-5 pb-12 transition-[padding] duration-300 ${showSticky ? "pt-[7.5rem]" : "pt-8"}`}>
+    <main data-quiz-screen="result" className={`mx-auto w-full max-w-md px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] transition-[padding] duration-300 ${showSticky ? "pt-[7.5rem]" : "pt-8"}`}>
       <section className="animate-fade-up text-center">
         <p className="eyebrow">Votre diagnostic personnalisé</p>
         <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
@@ -317,6 +317,25 @@ export default function Result({ answers, onRestart }: Props) {
         </div>
       </section>
 
+      <section className="glass mt-8 border-gold/35 p-5" aria-labelledby="offre-resume">
+        <p className="eyebrow text-center">Ce que vous recevez immédiatement</p>
+        <h2 id="offre-resume" className="mt-3 text-center text-2xl">47 phrases + plan d’application 7 jours</h2>
+        <ul className="mt-4 space-y-2 text-sm text-cream/75">
+          {["Phrases par situation et réponses selon sa réaction", "Timing, ton et messages à éviter", "Accès immédiat par e-mail après le paiement"].map((item) => (
+            <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{item}</li>
+          ))}
+        </ul>
+        <div className="mt-5 flex items-baseline justify-center gap-3">
+          <s className="font-display text-lg font-semibold text-cream/40 decoration-cream/35 decoration-2">{offer.anchorPrice}</s>
+          <p className="font-display text-4xl font-bold text-gold-light">{offer.price}</p>
+        </div>
+        <p className="mt-1 text-center text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
+        <div className="mt-5"><Cta>Je veux mes phrases — accès immédiat</Cta></div>
+        <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs leading-relaxed text-cream/70">
+          <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours selon les conditions Hotmart
+        </p>
+      </section>
+
       <section className="mt-12" aria-labelledby="plan">
         <h2 id="plan" className="text-center text-3xl">Votre plan de 7 jours</h2>
         <ol className="mt-6 space-y-3">
@@ -373,8 +392,6 @@ export default function Result({ answers, onRestart }: Props) {
         <ProofCarousel />
       </section>
 
-      <LeadCapture answers={answers} />
-
       <section ref={offerRef} className="mt-12" aria-labelledby="offre">
         <div className="glass relative overflow-hidden border-gold/40 p-6 text-center">
           <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-wine/30 blur-3xl" />
@@ -400,6 +417,8 @@ export default function Result({ answers, onRestart }: Props) {
           </ul>
         </div>
       </section>
+
+      <LeadCapture answers={answers} />
 
       <section className="mt-12" aria-labelledby="faq">
         <h2 id="faq" className="text-center text-3xl">Questions fréquentes</h2>
