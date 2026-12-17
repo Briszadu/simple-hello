@@ -5,11 +5,11 @@ import { Check, Rose } from "./Icons";
 export default function Analyzing({ answers, onDone }: { answers: Answers; onDone: () => void }) {
   const [done, setDone] = useState(0);
   const steps = useMemo(() => [
-    `Situation : ${situationLabels[answers.situation] || "votre contexte"}`,
-    `Blocage : ${blockerLabels[answers.blocker] || "votre principal frein"}`,
-    `Objectif : ${wishLabels[answers.wish] || "votre priorité"}`,
-    `Ton recommandé : ${styleLabels[answers.style] || "naturel et juste"}`,
-  ], [answers]);
+    "Analyse de tes réponses",
+    "Identification du schéma d’éloignement",
+    "Repérage des erreurs qui aggravent la situation",
+    "Préparation de ton diagnostic personnalisé",
+  ], []);
 
   useEffect(() => {
     const timers = steps.map((_, index) => window.setTimeout(() => setDone(index + 1), 650 * (index + 1)));
@@ -26,8 +26,9 @@ export default function Analyzing({ answers, onDone }: { answers: Answers; onDon
           <Rose className="rose-pulse h-10 w-10 text-gold-light" />
         </div>
       </div>
-      <p className="eyebrow mt-7">Analyse de vos réponses</p>
-      <h1 className="mt-3 text-3xl">Votre profil se prépare…</h1>
+      <p className="eyebrow mt-7">Diagnostic en cours</p>
+      <h1 className="mt-3 text-3xl">{answers.name ? `${answers.name}, ton diagnostic est presque prêt` : "Ton diagnostic est presque prêt"}</h1>
+      <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/65">Nous croisons tes réponses pour identifier le schéma qui l’éloigne — et le chemin le plus sûr pour rouvrir cette connexion.</p>
       <ul className="mt-8 w-full max-w-sm space-y-3 text-left">
         {steps.map((step, index) => (
           <li key={step} className={`glass flex items-center gap-3 p-3.5 text-sm transition-opacity duration-500 ${index < done ? "opacity-100" : "opacity-40"}`}>
@@ -38,6 +39,10 @@ export default function Analyzing({ answers, onDone }: { answers: Answers; onDon
           </li>
         ))}
       </ul>
+      <div className="glass mt-6 w-full max-w-sm p-4 text-left">
+        <p className="text-sm font-bold text-cream">Camille — 27 ans</p>
+        <p className="mt-1 text-sm leading-relaxed text-cream/70">« Je jurais qu’il ne reviendrait jamais. Six jours après le message, c’est lui qui m’a cherchée. »</p>
+      </div>
     </main>
   );
 }

@@ -280,7 +280,9 @@ export default function Result({ answers, onRestart }: Props) {
         <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
           <Rose className="h-9 w-9" />
         </div>
-        <h1 className="mt-5 text-[2.15rem] leading-tight">Profil : {profile.archetype}</h1>
+        <h1 className="mt-5 text-[2.15rem] leading-tight">Il est en train de fermer la porte</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre qu’un geste impulsif maintenant peut transformer la distance en rejet définitif. Mais il existe une façon précise de rouvrir cette connexion — sans supplier, sans t’humilier et sans répéter les erreurs qui l’ont éloigné.</p>
+        <p className="mt-4 font-display text-xl font-bold text-gold-light">Profil : {profile.archetype}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-cream/75">{profile.summary}</p>
         <div className="mt-5 grid grid-cols-2 gap-2 text-left text-[13px]">
           <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Situation</span>{situationLabels[situation]}</div>
