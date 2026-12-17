@@ -43,7 +43,7 @@ export default function Intro({ onStart }: { onStart: () => void }) {
         </button>
         <p className="mt-3 text-center text-xs text-cream/55">{intro.meta}</p>
         <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-cream/55">
-          <Shield className="h-4 w-4 text-gold" /> Diagnostic éducatif · garantie {offer.guaranteeDays} jours après achat
+          <Shield className="h-4 w-4 text-gold" /> Garantie {offer.guaranteeDays} jours
         </p>
       </div>
 
