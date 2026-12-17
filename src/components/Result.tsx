@@ -282,12 +282,20 @@ export default function Result({ answers, onRestart }: Props) {
         </div>
         <h1 className="mt-5 text-[2.15rem] leading-tight">Profil : {profile.archetype}</h1>
         <p className="mt-4 text-[15px] leading-relaxed text-cream/75">{profile.summary}</p>
-        <div className="mt-5 grid grid-cols-2 gap-2 text-left text-[13px]">
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Situation</span>{situationLabels[situation]}</div>
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Objectif</span>{wishLabels[answers.wish] || "Retrouver une dynamique plus juste"}</div>
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Blocage</span>{blockerLabels[answers.blocker] || "Trouver les bons mots"}</div>
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Ton recommandé</span>{styleLabels[answers.style] || "naturel et juste"}</div>
+        <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 text-left text-[13px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Votre diagnostic en détail, faites glisser">
+          {[
+            ["Situation", situationLabels[situation]],
+            ["Objectif", wishLabels[answers.wish] || "Retrouver une dynamique plus juste"],
+            ["Blocage", blockerLabels[answers.blocker] || "Trouver les bons mots"],
+            ["Ton recommandé", styleLabels[answers.style] || "naturel et juste"],
+          ].map(([label, value]) => (
+            <div key={label} className="glass min-h-[92px] w-[72%] shrink-0 snap-center p-4">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-gold">{label}</span>
+              <span className="mt-1 block leading-relaxed">{value}</span>
+            </div>
+          ))}
         </div>
+        <p className="mt-1 text-center text-[11px] text-cream/40">Faites glisser pour voir la suite →</p>
       </section>
 
       <section className="glass mt-8 p-5" aria-labelledby="metrics">
