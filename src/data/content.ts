@@ -168,7 +168,7 @@ export const feedbackByQuestion: Record<string, { title: string; text: string }>
   },
   duration: {
     title: "Le rythme de votre plan est défini",
-    text: "Selon la durée de la situation, la relance doit être progressive ou plus affirmée. Votre plan de 7 jours en tiendra compte.",
+    text: "Selon la durée de la situation, la relance doit être progressive ou plus affirmée. Ton plan de 7 jours en tiendra compte.",
   },
 };
 

@@ -48,7 +48,7 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
       button: "Voir la phrase",
     },
     {
-      eyebrow: "Votre phrase",
+      eyebrow: "Ta phrase",
       title: "Réponse recommandée",
       body: phrasePreview[situation],
       note: `Ton ${styleLabels[answers.style] || "naturel et juste"}`,
@@ -183,13 +183,13 @@ function LeadCapture({ answers }: { answers: Answers }) {
   return (
     <section className="glass mt-10 p-5" aria-labelledby="lead-title">
       <h2 id="lead-title" className="text-2xl">Recevoir mon profil par e-mail</h2>
-      <p className="mt-2 text-sm leading-relaxed text-cream/65">Optionnel. Nous vous enverrons un résumé de votre diagnostic et des conseils pour commencer.</p>
+      <p className="mt-2 text-sm leading-relaxed text-cream/65">Optionnel. Nous t’enverrons un résumé de ton diagnostic et des conseils pour commencer.</p>
       {status === "sent" ? (
-        <p className="mt-4 flex gap-2 text-sm font-semibold text-gold-light"><Check className="h-5 w-5" /> Votre demande a bien été enregistrée.</p>
+        <p className="mt-4 flex gap-2 text-sm font-semibold text-gold-light"><Check className="h-5 w-5" /> Ta demande a bien été enregistrée.</p>
       ) : (
         <form onSubmit={submit} className="mt-4 space-y-3">
           <label className="block text-sm font-semibold text-cream" htmlFor="lead-email">Adresse e-mail</label>
-          <input id="lead-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@exemple.fr" className="min-h-[52px] w-full rounded-xl border border-white/15 bg-black/30 px-4 text-cream placeholder:text-cream/35" />
+          <input id="lead-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="toi@exemple.fr" className="min-h-[52px] w-full rounded-xl border border-white/15 bg-black/30 px-4 text-cream placeholder:text-cream/35" />
           <label className="flex items-start gap-3 text-[13px] leading-relaxed text-cream/65">
             <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[#C9912A]" />
             J’accepte de recevoir mon profil et des conseils par e-mail. Je peux me désinscrire à tout moment.
@@ -276,11 +276,11 @@ export default function Result({ answers, onRestart }: Props) {
   return (
     <main data-quiz-screen="result" className={`mx-auto w-full max-w-md px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] transition-[padding] duration-300 ${showSticky ? "pt-[7.5rem]" : "pt-8"}`}>
       <section className="animate-fade-up text-center">
-        <p className="eyebrow">{answers.name ? `Diagnostic personnalisé de ${answers.name}` : "Votre diagnostic personnalisé"}</p>
+        <p className="eyebrow">{answers.name ? `Diagnostic personnalisé de ${answers.name}` : "Ton diagnostic personnalisé"}</p>
         <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
           <Rose className="h-9 w-9" />
         </div>
-        <h1 className="mt-5 text-[2.15rem] leading-tight">Il est en train de fermer la porte</h1>
+        <h1 className="mt-5 text-[2.15rem] leading-tight">Voici dans quelle phase il se trouve vraiment</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre qu’un geste impulsif maintenant peut transformer la distance en rejet définitif. Mais il existe une façon précise de rouvrir cette connexion — sans supplier, sans t’humilier et sans répéter les erreurs qui l’ont éloigné.</p>
         <p className="mt-5 text-center text-[15px] font-bold leading-relaxed text-cream"><span className="text-wine underline">APPRENDS</span> : à lui faire regretter d’avoir terminé en moins de 9 jours, en libérant 2 neurotransmetteurs primitifs liés au regret et au désir.</p>
         <p className="mt-4 font-display text-xl font-bold text-gold-light">Profil : {profile.archetype}</p>
@@ -294,7 +294,7 @@ export default function Result({ answers, onRestart }: Props) {
       </section>
 
       <section className="glass mt-8 p-5" aria-labelledby="metrics">
-        <h2 id="metrics" className="text-2xl">Votre tableau de bord</h2>
+        <h2 id="metrics" className="text-2xl">Ton tableau de bord</h2>
         <div className="mt-5 space-y-5">
           {profile.metrics.map((metric, index) => (
             <div key={metric.label}>
@@ -312,7 +312,7 @@ export default function Result({ answers, onRestart }: Props) {
       </section>
 
       <section className="mt-8" aria-labelledby="phrase-preview">
-        <h2 id="phrase-preview" className="text-center text-3xl">Votre première phrase</h2>
+        <h2 id="phrase-preview" className="text-center text-3xl">Ta première phrase</h2>
         <div className="glass mt-5 p-5">
           <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-gold"><Message className="h-4 w-4" /> Aperçu adapté à votre situation</p>
           <blockquote className="mt-4 font-display text-[1.45rem] italic leading-snug text-cream">{phrasePreview[situation]}</blockquote>
@@ -347,7 +347,7 @@ export default function Result({ answers, onRestart }: Props) {
       </section>
 
       <section className="glass mt-8 border-gold/35 p-5" aria-labelledby="offre-resume">
-        <p className="eyebrow text-center">Ce que vous recevez immédiatement</p>
+        <p className="eyebrow text-center">Ce que tu reçois immédiatement</p>
         <h2 id="offre-resume" className="mt-3 text-center text-2xl">47 phrases + plan d’application 7 jours</h2>
         <ul className="mt-4 space-y-2 text-sm text-cream/75">
           {["Phrases par situation et réponses selon sa réaction", "Timing, ton et messages à éviter", "Accès immédiat par e-mail après le paiement"].map((item) => (
@@ -366,7 +366,7 @@ export default function Result({ answers, onRestart }: Props) {
       </section>
 
       <section className="mt-12" aria-labelledby="plan">
-        <h2 id="plan" className="text-center text-3xl">Votre plan de 7 jours</h2>
+        <h2 id="plan" className="text-center text-3xl">Ton plan de 7 jours</h2>
         <ol className="mt-6 space-y-3">
           {profile.plan.map((step) => (
             <li key={step.day} className="glass flex gap-4 p-4">
