@@ -33,13 +33,13 @@ export default function QuestionScreen({ question, selected, answers, onSelect, 
   return (
     <main
       data-quiz-question={question.id}
-      className={`mx-auto w-full max-w-md px-5 pt-5 ${isScenario ? "pb-[calc(11rem+env(safe-area-inset-bottom))]" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]"}`}
+      className={`mx-auto w-full max-w-md px-4 pt-3 ${isScenario ? "pb-[calc(11rem+env(safe-area-inset-bottom))]" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]"}`}
     >
       <div className="animate-fade-up">
-        {stepImages[question.id] && <img src={`/images/step-${stepImages[question.id]}.webp`} alt="" className="mb-5 aspect-[16/9] w-full rounded-3xl object-cover shadow-2xl" loading="lazy" />}
+        {stepImages[question.id] && <img src={`/images/step-${stepImages[question.id]}.webp`} alt="" className="mb-3 aspect-[21/9] w-full rounded-2xl object-cover shadow-2xl" loading="lazy" />}
         <p className="eyebrow">{question.phase}</p>
-        <h1 className={`mt-2.5 ${isScenario ? "text-[1.68rem] leading-[1.08] sm:text-[2rem]" : "text-[1.9rem] sm:text-4xl"}`}>{question.title}</h1>
-        <p className={`${isScenario ? "mt-2" : "mt-3"} text-sm leading-relaxed text-cream/65`}>{question.subtitle}</p>
+        <h1 className={`mt-2.5 ${isScenario ? "text-[1.68rem] leading-[1.08] sm:text-[2rem]" : "text-[1.55rem] leading-tight sm:text-3xl"}`}>{question.title}</h1>
+        <p className={`${isScenario ? "mt-2" : "mt-1.5"} text-[13px] leading-relaxed text-cream/65`}>{question.subtitle}</p>
       </div>
 
       {question.kind === "names" ? (
@@ -80,7 +80,7 @@ export default function QuestionScreen({ question, selected, answers, onSelect, 
           </button>
         </section>
       ) : (
-        <div role="radiogroup" aria-label={question.title} className={`${isScenario ? "mt-5 gap-2.5" : "mt-7 gap-3"} flex flex-col`}>
+        <div role="radiogroup" aria-label={question.title} className={`${isScenario ? "mt-5 gap-2.5" : "mt-4 gap-2"} flex flex-col`}>
           {question.options?.map((option, index) => {
             const isSelected = displayedSelection === option.id;
             return (
@@ -92,7 +92,7 @@ export default function QuestionScreen({ question, selected, answers, onSelect, 
                 tabIndex={locked ? -1 : 0}
                 onClick={() => choose(option.id)}
                 style={{ animationDelay: `${70 + index * 60}ms` }}
-                className={`btn-option animate-fade-up flex w-full items-center gap-3 rounded-2xl border px-4 text-left transition active:scale-[.985] ${isScenario ? "min-h-[58px] py-3" : "min-h-[64px] py-3.5"} ${locked ? "cursor-default" : ""} ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
+                className={`btn-option animate-fade-up flex w-full items-center gap-3 rounded-2xl border px-4 text-left transition active:scale-[.985] ${isScenario ? "min-h-[58px] py-3" : "min-h-[52px] py-2.5"} ${locked ? "cursor-default" : ""} ${isSelected ? "border-gold/80 bg-gradient-to-br from-wine to-wine-dark text-white shadow-[0_8px_30px_rgba(200,16,46,.4)]" : "border-white/10 bg-white/[0.045] text-cream/90 hover:border-gold/50 hover:bg-gold/[0.07]"}`}
               >
                 <span className="flex-1">
                   <span className="block text-[15px] font-semibold leading-snug">{option.label}</span>
