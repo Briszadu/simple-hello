@@ -30,10 +30,20 @@ function emitQuizEvent(name: string, detail: Record<string, string | number>) {
   window.dispatchEvent(new CustomEvent("quiz:funnel", { detail: { name, ...detail } }));
 }
 
+function preloadStepImages() {
+  for (let i = 1; i <= 14; i += 1) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = `/images/step-${i}.webp`;
+  }
+}
+
 export default function App() {
   const [{ screen, answers }, setState] = useState(initial);
   const timer = useRef<number>();
   const questions = useMemo(() => getQuestions(answers), [answers]);
+
+  useEffect(() => { preloadStepImages(); }, []);
 
   useEffect(() => {
     save({ version: 2, screen, answers });
