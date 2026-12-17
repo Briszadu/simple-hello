@@ -282,6 +282,7 @@ export default function Result({ answers, onRestart }: Props) {
         </div>
         <h1 className="mt-5 text-[2.15rem] leading-tight">Il est en train de fermer la porte</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre qu’un geste impulsif maintenant peut transformer la distance en rejet définitif. Mais il existe une façon précise de rouvrir cette connexion — sans supplier, sans t’humilier et sans répéter les erreurs qui l’ont éloigné.</p>
+        <p className="mt-5 text-center text-[15px] font-bold leading-relaxed text-cream"><span className="text-wine underline">APPRENDS</span> : à lui faire regretter d’avoir terminé en moins de 9 jours, en libérant 2 neurotransmetteurs primitifs liés au regret et au désir.</p>
         <p className="mt-4 font-display text-xl font-bold text-gold-light">Profil : {profile.archetype}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-cream/75">{profile.summary}</p>
         <div className="mt-5 grid grid-cols-2 gap-2 text-left text-[13px]">
