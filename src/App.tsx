@@ -91,7 +91,7 @@ export default function App() {
           onContinue={() => go(index + 1 < questions.length ? (`q${index + 1}` as Screen) : "analyzing")}
         />
       ) : (
-        <QuestionScreen key={question.id === "branch" ? `branch-${answers.situation || "none"}` : question.id} question={question} selected={answers[question.id]} onSelect={select} />
+        <QuestionScreen key={question.id === "branch" ? `branch-${answers.situation || "none"}` : question.id} question={question} selected={answers[question.id]} answers={answers} onSelect={select} onNames={(name, hisName) => { setState((state) => ({ ...state, answers: { ...state.answers, name, hisName } })); emitQuizEvent("question_answer", { question: "names", step: index + 1 }); go(nextAfterQuestion(index)); }} />
       )}
     </>
   );
