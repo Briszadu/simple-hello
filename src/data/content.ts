@@ -16,7 +16,7 @@ export type Option = { id: string; label: string; detail?: string };
 export type Question = {
   id: string;
   phase: "Situation" | "Blocage" | "Objectif" | "Profil";
-  kind: "choice" | "slider" | "scenario";
+  kind: "choice" | "slider" | "scenario" | "names";
   title: string;
   subtitle: string;
   options?: Option[];
@@ -86,9 +86,16 @@ const branchQuestions: Record<Situation, Question> = {
 
 export function getQuestions(answers: Answers): Question[] {
   const situation = (answers.situation as Situation) || "distant";
+  const her = answers.name?.trim();
+  const him = answers.hisName?.trim();
   return [
     situationQuestion,
     branchQuestions[situation],
+    {
+      id: "names", phase: "Situation", kind: "names",
+      title: "Pour personnaliser ton diagnostic",
+      subtitle: "Ton prénom et le sien. Cela reste entre nous et sert uniquement à adapter tes phrases.",
+    },
     {
       id: "blocker", phase: "Blocage", kind: "choice",
       title: "Qu’est-ce qui vous bloque le plus ?",
@@ -115,6 +122,28 @@ export function getQuestions(answers: Answers): Question[] {
         { id: "justify", label: "« Ce n’est pas grave, je comprends. Dis-moi quand tu seras libre. »" },
         { id: "coldreply", label: "« D’accord. »" },
         { id: "balanced", label: "« Pas de souci. J’ai aussi eu une semaine bien remplie — raconte-moi quand tu auras un vrai moment. »" },
+      ],
+    },
+    {
+      id: "fear", phase: "Blocage", kind: "choice",
+      title: her ? `${her}, quelle est ta plus grande peur maintenant ?` : "Quelle est ta plus grande peur maintenant ?",
+      subtitle: "Sois honnête : c’est là que ton diagnostic doit t’aider en premier.",
+      options: [
+        { id: "moveon", label: "Qu’il passe à autre chose" },
+        { id: "another", label: "Qu’il rencontre quelqu’une d’autre" },
+        { id: "toomuch", label: "D’avoir déjà trop insisté" },
+        { id: "never", label: "De ne jamais retrouver ce lien" },
+      ],
+    },
+    {
+      id: "frequency", phase: "Blocage", kind: "choice",
+      title: him ? `À quelle fréquence penses-tu à ${him} ?` : "À quelle fréquence penses-tu à lui ?",
+      subtitle: "Cela nous aide à doser le rythme de tes prochaines phrases.",
+      options: [
+        { id: "sometimes", label: "Parfois, quand quelque chose me le rappelle" },
+        { id: "daily", label: "Tous les jours" },
+        { id: "constant", label: "Presque tout le temps" },
+        { id: "night", label: "Surtout le soir, quand je suis seule" },
       ],
     },
     {
@@ -151,13 +180,13 @@ export function getQuestions(answers: Answers): Question[] {
       ],
     },
     {
-      id: "ready", phase: "Profil", kind: "choice",
-      title: "Êtes-vous prête à découvrir votre profil ?",
-      subtitle: "Dernière étape avant votre diagnostic personnalisé.",
+      id: "commitment", phase: "Profil", kind: "choice",
+      title: him ? `Qu’es-tu prête à faire pour rouvrir le lien avec ${him} ?` : "Qu’es-tu prête à faire pour rouvrir ce lien ?",
+      subtitle: "Dernière étape avant ton diagnostic personnalisé.",
       options: [
-        { id: "yes", label: "Oui, montrez-moi mon profil" },
-        { id: "curious", label: "Oui, je veux d’abord comprendre comment ça marche" },
-        { id: "careful", label: "Oui, mais je veux avancer à mon rythme" },
+        { id: "all", label: "Tout ce qu’il faut, sans me perdre" },
+        { id: "guided", label: "Suivre un plan clair, pas à pas" },
+        { id: "careful", label: "Avancer doucement, à mon rythme" },
       ],
     },
   ];
@@ -167,9 +196,9 @@ export const intro = {
   eyebrow: "Diagnostic relationnel personnalisé",
   titleLead: "Il t’ignore ?",
   titleTail: "Découvre la phrase à envoyer.",
-  sub: "Réponds à 9 questions et découvre ton profil, ton principal blocage et la première phrase adaptée à ta situation.",
+  sub: "Réponds à 12 questions et découvre ton profil, ton principal blocage et la première phrase adaptée à ta situation.",
   cta: "Découvrir ma première phrase",
-  meta: "9 questions · environ 2 minutes",
+  meta: "12 questions · environ 2 minutes",
 };
 
 export const feedbackByQuestion: Record<string, { title: string; text: string }> = {

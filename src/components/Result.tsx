@@ -276,7 +276,7 @@ export default function Result({ answers, onRestart }: Props) {
   return (
     <main data-quiz-screen="result" className={`mx-auto w-full max-w-md px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] transition-[padding] duration-300 ${showSticky ? "pt-[7.5rem]" : "pt-8"}`}>
       <section className="animate-fade-up text-center">
-        <p className="eyebrow">Votre diagnostic personnalisé</p>
+        <p className="eyebrow">{answers.name ? `Diagnostic personnalisé de ${answers.name}` : "Votre diagnostic personnalisé"}</p>
         <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
           <Rose className="h-9 w-9" />
         </div>
