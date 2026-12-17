@@ -10,6 +10,11 @@ type Props = {
   onNames?: (name: string, hisName: string) => void;
 };
 
+const stepImages: Record<string, number> = {
+  situation: 1, branch: 2, duration: 3, contact: 4, whoended: 5, blocker: 6,
+  fear: 7, why: 8, feeling: 9, frequency: 10, anxiety: 11, wish: 12, commitment: 13, style: 14,
+};
+
 export default function QuestionScreen({ question, selected, answers, onSelect, onNames }: Props) {
   const [name, setName] = useState(answers?.name || "");
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
@@ -31,7 +36,7 @@ export default function QuestionScreen({ question, selected, answers, onSelect, 
       className={`mx-auto w-full max-w-md px-5 pt-5 ${isScenario ? "pb-[calc(11rem+env(safe-area-inset-bottom))]" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]"}`}
     >
       <div className="animate-fade-up">
-        <img src={`/images/${question.phase === "Situation" ? "femme-1" : question.phase === "Blocage" ? "femme-2" : question.phase === "Objectif" ? "femme-3" : "femme-4"}.webp`} alt="" className="mb-5 aspect-[16/9] w-full rounded-3xl object-cover object-top shadow-2xl" loading="lazy" />
+        {stepImages[question.id] && <img src={`/images/step-${stepImages[question.id]}.webp`} alt="" className="mb-5 aspect-[16/9] w-full rounded-3xl object-cover shadow-2xl" loading="lazy" />}
         <p className="eyebrow">{question.phase}</p>
         <h1 className={`mt-2.5 ${isScenario ? "text-[1.68rem] leading-[1.08] sm:text-[2rem]" : "text-[1.9rem] sm:text-4xl"}`}>{question.title}</h1>
         <p className={`${isScenario ? "mt-2" : "mt-3"} text-sm leading-relaxed text-cream/65`}>{question.subtitle}</p>
