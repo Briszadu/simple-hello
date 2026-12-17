@@ -36,7 +36,7 @@ export default function QuestionScreen({ question, selected, answers, onSelect, 
       className={`mx-auto w-full max-w-md px-4 pt-3 ${isScenario ? "pb-[calc(11rem+env(safe-area-inset-bottom))]" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]"}`}
     >
       <div className="animate-fade-up">
-        {stepImages[question.id] && <img src={`/images/step-${stepImages[question.id]}.webp`} alt="" className="mb-3 aspect-[21/9] w-full rounded-2xl object-cover shadow-2xl" loading="lazy" />}
+        {stepImages[question.id] && <img src={`/images/step-${stepImages[question.id]}.webp`} alt="" className="mb-3 aspect-[21/9] w-full rounded-2xl object-cover shadow-2xl" loading="eager" decoding="async" fetchPriority="high" />}
         <p className="eyebrow">{question.phase}</p>
         <h1 className={`mt-2.5 ${isScenario ? "text-[1.68rem] leading-[1.08] sm:text-[2rem]" : "text-[1.55rem] leading-tight sm:text-3xl"}`}>{question.title}</h1>
         <p className={`${isScenario ? "mt-2" : "mt-1.5"} text-[13px] leading-relaxed text-cream/65`}>{question.subtitle}</p>
