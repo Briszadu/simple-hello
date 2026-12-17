@@ -366,7 +366,10 @@ export default function Result({ answers, onRestart }: Props) {
           <p className="eyebrow relative mt-4">Accès immédiat</p>
           <h2 id="offre" className="relative mt-3 text-[1.8rem]">Obtenez le programme {offer.name}</h2>
           <p className="relative mx-auto mt-3 max-w-sm text-sm leading-relaxed text-cream/65">Phrases par situation, réponses selon sa réaction, timing, erreurs à éviter et plan d’application sur 7 jours.</p>
-          <p className="relative mt-6 font-display text-6xl font-bold text-gold-light">{offer.price}</p>
+          <div className="relative mt-6 flex items-baseline justify-center gap-3">
+            <s className="font-display text-xl font-semibold text-cream/40 decoration-cream/35 decoration-2" aria-label={`Ancien prix ${offer.anchorPrice}`}>{offer.anchorPrice}</s>
+            <p className="font-display text-6xl font-bold text-gold-light">{offer.price}</p>
+          </div>
           <p className="relative mt-1 text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
           <div className="relative mt-6"><Cta className="btn-primary--hero">Je veux mes phrases — accès immédiat</Cta></div>
           <p className="relative mt-4 flex items-center justify-center gap-2 text-xs leading-relaxed text-cream/65">
