@@ -30,9 +30,6 @@ export default function Intro({ onStart }: { onStart: () => void }) {
         </p>
       </div>
 
-      <button onClick={onStart} className="btn-secondary mt-5">
-        Découvrir ma première phrase<ArrowRight className="btn-arrow h-5 w-5" />
-      </button>
     </main>
   );
 }
