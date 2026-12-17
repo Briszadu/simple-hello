@@ -85,109 +85,62 @@ const branchQuestions: Record<Situation, Question> = {
 };
 
 export function getQuestions(answers: Answers): Question[] {
-  const situation = (answers.situation as Situation) || "distant";
   const her = answers.name?.trim();
+  const q = (id: string, phase: Question["phase"], title: string, subtitle: string, options: [string, string][]): Question => ({
+    id, phase, kind: "choice", title, subtitle,
+    options: options.map(([oid, label]) => ({ id: oid, label })),
+  });
   return [
-    situationQuestion,
-    branchQuestions[situation],
+    q("situation", "Situation", "Qui veux-tu reconquérir ?", "Choisis la situation la plus proche de la tienne.", [
+      ["ex", "Mon ex"], ["passion", "Un homme qui s’est éloigné"], ["distant", "Un homme distant"], ["single", "Quelqu’un que je veux attirer"], ["other", "Autre"],
+    ]),
+    q("branch", "Situation", "Que s’est-il passé entre vous ?", "Réponds avec honnêteté, sans te juger.", [
+      ["fights", "Des disputes"], ["cold", "Il est devenu froid"], ["ghost", "Il a disparu sans explication"], ["otherwoman", "Une autre femme est entrée dans l’histoire"], ["unknown", "Je ne sais pas vraiment"],
+    ]),
+    q("duration", "Situation", "Depuis combien de temps êtes-vous séparés ?", "Le temps change la stratégie.", [
+      ["week", "Moins d’une semaine"], ["month", "Entre 1 et 4 semaines"], ["months", "Entre 1 et 3 mois"], ["long", "Plus de 3 mois"], ["never", "Nous n’étions pas vraiment ensemble"],
+    ]),
+    q("contact", "Situation", "Comment est le contact aujourd’hui ?", "C’est le point de départ de ton plan.", [
+      ["silence", "Silence total"], ["blocked", "Il m’a bloquée"], ["cold", "Il répond froidement"], ["friends", "Nous parlons comme des amis"], ["warm", "Il revient puis disparaît"],
+    ]),
+    q("whoended", "Situation", "Qui a décidé de terminer ?", "Sans jugement : juste pour comprendre la dynamique.", [
+      ["him", "Lui"], ["me", "Moi"], ["both", "Nous deux"], ["drift", "Ça s’est éteint tout seul"],
+    ]),
+    q("blocker", "Blocage", "As-tu déjà essayé de revenir vers lui ?", "La plupart des femmes font l’erreur de relancer trop tôt.", [
+      ["begged", "Oui, j’ai envoyé de longs messages"], ["chased", "Oui, j’ai insisté plusieurs fois"], ["once", "Oui, une seule fois"], ["never", "Non, je suis restée silencieuse"],
+    ]),
     {
       id: "names", phase: "Situation", kind: "names",
       title: "Pour personnaliser ton diagnostic",
       subtitle: "Cela reste entre nous et sert uniquement à personnaliser ton diagnostic.",
     },
-    {
-      id: "blocker", phase: "Blocage", kind: "choice",
-      title: "Qu’est-ce qui vous bloque le plus ?",
-      subtitle: "Soyez honnête : votre profil sera plus juste.",
-      options: [
-        { id: "fear", label: "La peur d’être rejetée", detail: "Ou de paraître trop intéressée" },
-        { id: "attraction", label: "Créer l’attraction naturellement", detail: "Sans jouer un rôle qui ne me ressemble pas" },
-        { id: "cold", label: "Comprendre sa froideur", detail: "Je ne sais pas quoi dire ni quand" },
-        { id: "invisible", label: "Me sentir invisible", detail: "Je ne suis pas traitée en priorité" },
-      ],
-    },
-    {
-      id: "intensity", phase: "Blocage", kind: "slider",
-      title: "À quel point cette situation vous pèse-t-elle ?",
-      subtitle: "Déplacez le curseur selon ce que vous ressentez aujourd’hui.",
-    },
-    {
-      id: "scenario", phase: "Blocage", kind: "scenario",
-      title: "Il vous écrit ceci. Que répondriez-vous spontanément ?",
-      subtitle: "Il n’y a pas de mauvaise réponse : cela révèle votre style actuel.",
-      message: "Désolé, j’ai été très occupé ces derniers jours. On verra cette semaine.",
-      options: [
-        { id: "chase", label: "« Tu m’as manqué… tu penses à moi parfois ? »" },
-        { id: "justify", label: "« Ce n’est pas grave, je comprends. Dis-moi quand tu seras libre. »" },
-        { id: "coldreply", label: "« D’accord. »" },
-        { id: "balanced", label: "« Pas de souci. J’ai aussi eu une semaine bien remplie — raconte-moi quand tu auras un vrai moment. »" },
-      ],
-    },
-    {
-      id: "fear", phase: "Blocage", kind: "choice",
-      title: her ? `${her}, quelle est ta plus grande peur maintenant ?` : "Quelle est ta plus grande peur maintenant ?",
-      subtitle: "Sois honnête : c’est là que ton diagnostic doit t’aider en premier.",
-      options: [
-        { id: "moveon", label: "Qu’il passe à autre chose" },
-        { id: "another", label: "Qu’il rencontre quelqu’une d’autre" },
-        { id: "toomuch", label: "D’avoir déjà trop insisté" },
-        { id: "never", label: "De ne jamais retrouver ce lien" },
-      ],
-    },
-    {
-      id: "frequency", phase: "Blocage", kind: "choice",
-      title: "À quelle fréquence penses-tu à lui ?",
-      subtitle: "Cela nous aide à doser le rythme de tes prochaines phrases.",
-      options: [
-        { id: "sometimes", label: "Parfois, quand quelque chose me le rappelle" },
-        { id: "daily", label: "Tous les jours" },
-        { id: "constant", label: "Presque tout le temps" },
-        { id: "night", label: "Surtout le soir, quand je suis seule" },
-      ],
-    },
-    {
-      id: "wish", phase: "Objectif", kind: "choice",
-      title: "Si une chose pouvait changer dès demain…",
-      subtitle: "Ce serait quoi ? Votre objectif orientera votre plan de 7 jours.",
-      options: [
-        { id: "think", label: "Qu’il pense davantage à moi" },
-        { id: "desire", label: "Qu’il me désire et cherche ma présence" },
-        { id: "commit", label: "Qu’il s’engage plus clairement" },
-        { id: "priority", label: "Qu’il me traite en priorité" },
-      ],
-    },
-    {
-      id: "duration", phase: "Objectif", kind: "choice",
-      title: "Depuis combien de temps vivez-vous cela ?",
-      subtitle: "La durée change le rythme recommandé : douceur, relance ou repositionnement.",
-      options: [
-        { id: "weeks", label: "Quelques semaines" },
-        { id: "months", label: "Quelques mois" },
-        { id: "year", label: "Plus d’un an" },
-        { id: "years", label: "Plusieurs années" },
-      ],
-    },
-    {
-      id: "style", phase: "Profil", kind: "choice",
-      title: "Quel ton vous ressemble le plus ?",
-      subtitle: "Vos phrases doivent sonner comme vous, pas comme un texte récité.",
-      options: [
-        { id: "soft", label: "Doux et rassurant" },
-        { id: "playful", label: "Léger et taquin" },
-        { id: "direct", label: "Clair et direct" },
-        { id: "mysterious", label: "Discret, avec une part de mystère" },
-      ],
-    },
-    {
-      id: "commitment", phase: "Profil", kind: "choice",
-      title: "Qu’es-tu prête à faire pour rouvrir ce lien ?",
-      subtitle: "Dernière étape avant ton diagnostic personnalisé.",
-      options: [
-        { id: "all", label: "Tout ce qu’il faut, sans me perdre" },
-        { id: "guided", label: "Suivre un plan clair, pas à pas" },
-        { id: "careful", label: "Avancer doucement, à mon rythme" },
-      ],
-    },
+    q("age", "Profil", her ? `${her}, quel âge as-tu ?` : "Quel âge as-tu ?", "Pour adapter le ton de tes phrases.", [
+      ["18-24", "18 à 24 ans"], ["25-34", "25 à 34 ans"], ["35-44", "35 à 44 ans"], ["45+", "45 ans et plus"],
+    ]),
+    q("fear", "Blocage", her ? `${her}, quelle est ta plus grande peur maintenant ?` : "Quelle est ta plus grande peur maintenant ?", "Sois honnête : c’est là que ton diagnostic doit t’aider en premier.", [
+      ["moveon", "Qu’il passe à autre chose"], ["another", "Qu’il rencontre quelqu’une d’autre"], ["toomuch", "D’avoir déjà trop insisté"], ["never", "De ne jamais retrouver ce lien"],
+    ]),
+    q("feeling", "Blocage", "Comment te sens-tu aujourd’hui ?", "Ton état émotionnel influence chaque message.", [
+      ["hope", "Triste, mais avec de l’espoir"], ["anxious", "Anxieuse presque tous les jours"], ["angry", "En colère contre lui"], ["numb", "Fatiguée de souffrir"], ["determined", "Déterminée à le reconquérir"],
+    ]),
+    q("thinkingtime", "Blocage", "Depuis combien de temps penses-tu à lui ?", "Plus l’attente dure, plus le silence pèse.", [
+      ["days", "Quelques jours"], ["weeks", "Quelques semaines"], ["months", "Des mois"], ["always", "Je n’ai jamais arrêté"],
+    ]),
+    q("frequency", "Blocage", "À quelle fréquence penses-tu à lui ?", "Cela nous aide à doser le rythme de tes prochaines phrases.", [
+      ["sometimes", "Parfois, quand quelque chose me le rappelle"], ["daily", "Tous les jours"], ["constant", "Presque tout le temps"], ["night", "Surtout le soir, quand je suis seule"],
+    ]),
+    q("commitment", "Objectif", "Qu’es-tu prête à faire pour le récupérer ?", "Sans t’humilier et sans courir après lui.", [
+      ["all", "Tout ce qu’il faut, sans me perdre"], ["guided", "Suivre un plan clair, pas à pas"], ["careful", "Avancer doucement, à mon rythme"],
+    ]),
+    q("wish", "Objectif", "Que veux-tu le plus avec lui ?", "Ton objectif définit tes premières phrases.", [
+      ["back", "Qu’il revienne pour de vrai"], ["talk", "Qu’il me reparle normalement"], ["desire", "Qu’il me désire à nouveau"], ["respect", "Qu’il me respecte et me choisisse"], ["closure", "Comprendre et tourner la page si nécessaire"],
+    ]),
+    q("anxiety", "Profil", her ? `${her}, l’anxiété à cause de lui affecte-t-elle ton quotidien ?` : "L’anxiété à cause de lui affecte-t-elle ton quotidien ?", "Dernière question avant ton diagnostic.", [
+      ["yes", "Oui, presque tous les jours"], ["sometimes", "Parfois"], ["sleep", "Surtout mon sommeil"], ["no", "Non, je gère"],
+    ]),
+    q("style", "Profil", "Quel ton te ressemble le plus ?", "Tes phrases doivent sonner comme toi, pas comme un copier-coller.", [
+      ["soft", "Douce et féminine"], ["confident", "Sûre de moi et mystérieuse"], ["direct", "Directe et honnête"], ["playful", "Légère et taquine"],
+    ]),
   ];
 }
 
@@ -195,9 +148,9 @@ export const intro = {
   eyebrow: "Diagnostic relationnel personnalisé",
   titleLead: "Il t’ignore ?",
   titleTail: "Découvre la phrase à envoyer.",
-  sub: "Réponds à 12 questions et découvre ton profil, ton principal blocage et la première phrase adaptée à ta situation.",
+  sub: "Réponds à 16 questions et découvre ton profil, ton principal blocage et la première phrase adaptée à ta situation.",
   cta: "Découvrir ma première phrase",
-  meta: "12 questions · environ 2 minutes",
+  meta: "16 questions · environ 2 minutes",
 };
 
 export const feedbackByQuestion: Record<string, { title: string; text: string }> = {
