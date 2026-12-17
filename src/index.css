@@ -20,6 +20,7 @@
     @apply relative isolate inline-flex min-h-[56px] w-full items-center justify-center gap-2 overflow-hidden rounded-2xl px-6 py-4 text-center text-base font-bold text-white transition-[filter] active:scale-[.98];
     background: linear-gradient(135deg, #C8102E 0%, #7A0018 100%);
     box-shadow: 0 10px 36px rgba(200,16,46,.45), 0 0 0 1px rgba(201,145,42,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    animation: ctaPulseLight 2.4s ease-in-out infinite;
     transform-origin: center;
   }
   .btn-primary::before {
@@ -30,6 +31,7 @@
     pointer-events: none;
     background: linear-gradient(100deg, transparent, rgba(255,255,255,.34), transparent);
     transform: translateX(-180%) skewX(-18deg);
+    animation: ctaShine 4.8s ease-in-out infinite;
   }
   .btn-primary--hero { animation-duration: 2s; }
   .btn-primary--hero::before { animation-duration: 2s; }
@@ -183,4 +185,9 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .locked-phrases-cta { animation: none !important; transform: translate(-50%, -50%); }
+}
+
+@keyframes ctaPulseLight {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
 }
