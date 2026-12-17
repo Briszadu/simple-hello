@@ -91,54 +91,54 @@ export function getQuestions(answers: Answers): Question[] {
     options: options.map(([oid, label]) => ({ id: oid, label })),
   });
   return [
-    q("situation", "Situation", "Qui veux-tu reconquérir ?", "Choisis la situation la plus proche de la tienne.", [
-      ["ex", "Mon ex"], ["passion", "Un homme qui s’est éloigné"], ["distant", "Un homme distant"], ["single", "Quelqu’un que je veux attirer"], ["other", "Autre"],
+    q("situation", "Situation", "Quelle est ta situation aujourd’hui ?", "Choisis l’option la plus proche de ton cas.", [
+      ["ex", "Je veux reconquérir mon ex"], ["husband", "Je veux reconquérir mon ex-mari"], ["distant", "Nous sommes encore ensemble, mais il est distant"], ["passion", "Il s’est éloigné avant que la relation devienne sérieuse"],
     ]),
-    q("branch", "Situation", "Que s’est-il passé entre vous ?", "Réponds avec honnêteté, sans te juger.", [
-      ["fights", "Des disputes"], ["cold", "Il est devenu froid"], ["ghost", "Il a disparu sans explication"], ["otherwoman", "Une autre femme est entrée dans l’histoire"], ["unknown", "Je ne sais pas vraiment"],
+    q("branch", "Situation", "Qu’est-ce qui a le plus contribué à l’éloignement ?", "Choisis l’option la plus proche de ton cas.", [
+      ["fights", "Disputes et usure accumulée"], ["cold", "La relation s’est refroidie peu à peu"], ["another", "Il y a, ou il peut y avoir, une autre personne"], ["trust", "J’ai fait des erreurs et il a perdu confiance"],
     ]),
-    q("duration", "Situation", "Depuis combien de temps êtes-vous séparés ?", "Le temps change la stratégie.", [
-      ["week", "Moins d’une semaine"], ["month", "Entre 1 et 4 semaines"], ["months", "Entre 1 et 3 mois"], ["long", "Plus de 3 mois"], ["never", "Nous n’étions pas vraiment ensemble"],
+    q("duration", "Situation", "Depuis combien de temps la rupture ou l’éloignement a-t-il eu lieu ?", "Le temps change la stratégie.", [
+      ["week", "Moins de 7 jours"], ["month", "Entre 1 et 4 semaines"], ["months", "Entre 1 et 3 mois"], ["long", "Plus de 3 mois"],
     ]),
-    q("contact", "Situation", "Comment est le contact aujourd’hui ?", "C’est le point de départ de ton plan.", [
-      ["silence", "Silence total"], ["blocked", "Il m’a bloquée"], ["cold", "Il répond froidement"], ["friends", "Nous parlons comme des amis"], ["warm", "Il revient puis disparaît"],
+    q("contact", "Situation", "Comment est le contact entre vous aujourd’hui ?", "C’est le point de départ de ton plan.", [
+      ["blocked", "Il m’a bloquée ou a coupé le contact"], ["silence", "Nous ne nous parlons plus"], ["cold", "Nous parlons parfois, mais froidement"], ["warm", "Nous parlons encore souvent"],
     ]),
-    q("whoended", "Situation", "Qui a décidé de terminer ?", "Sans jugement : juste pour comprendre la dynamique.", [
-      ["him", "Lui"], ["me", "Moi"], ["both", "Nous deux"], ["drift", "Ça s’est éteint tout seul"],
+    q("whoended", "Situation", "Qui a pris la décision de terminer ou de s’éloigner ?", "Sans jugement : juste pour comprendre la dynamique.", [
+      ["him", "Il a pris la décision"], ["me", "J’ai pris la décision et je le regrette"], ["both", "C’était une décision à deux"],
     ]),
-    q("blocker", "Blocage", "As-tu déjà essayé de revenir vers lui ?", "La plupart des femmes font l’erreur de relancer trop tôt.", [
-      ["begged", "Oui, j’ai envoyé de longs messages"], ["chased", "Oui, j’ai insisté plusieurs fois"], ["once", "Oui, une seule fois"], ["never", "Non, je suis restée silencieuse"],
+    q("blocker", "Blocage", "Qu’as-tu le plus fait pour essayer de résoudre la situation ?", "La plupart des femmes font l’erreur de relancer trop tôt.", [
+      ["longtexts", "J’ai envoyé de longs messages pour tout expliquer"], ["apologized", "Je me suis excusée plusieurs fois"], ["chased", "J’ai supplié, insisté ou couru après lui"], ["nocontact", "J’ai essayé le silence sans savoir quoi faire ensuite"], ["nothing", "Je n’ai encore rien fait"],
     ]),
     {
       id: "names", phase: "Situation", kind: "names",
-      title: "Pour personnaliser ton diagnostic",
-      subtitle: "Cela reste entre nous et sert uniquement à personnaliser ton diagnostic.",
+      title: "Comment pouvons-nous t’appeler ?",
+      subtitle: "Ton prénom servira uniquement à personnaliser le diagnostic sur cette page.",
     },
-    q("age", "Profil", her ? `${her}, quel âge as-tu ?` : "Quel âge as-tu ?", "Pour adapter le ton de tes phrases.", [
-      ["18-24", "18 à 24 ans"], ["25-34", "25 à 34 ans"], ["35-44", "35 à 44 ans"], ["45+", "45 ans et plus"],
+    q("age", "Profil", "Quelle est ta tranche d’âge ?", "Sélectionne une option. Nous n’avons pas besoin de ta date de naissance.", [
+      ["18-24", "18 à 24 ans"], ["25-34", "25 à 34 ans"], ["35-44", "35 à 44 ans"], ["45+", "45 ans ou plus"],
     ]),
-    q("fear", "Blocage", her ? `${her}, quelle est ta plus grande peur maintenant ?` : "Quelle est ta plus grande peur maintenant ?", "Sois honnête : c’est là que ton diagnostic doit t’aider en premier.", [
-      ["moveon", "Qu’il passe à autre chose"], ["another", "Qu’il rencontre quelqu’une d’autre"], ["toomuch", "D’avoir déjà trop insisté"], ["never", "De ne jamais retrouver ce lien"],
+    q("fear", "Blocage", "Qu’est-ce qui fait le plus mal quand tu penses à cette situation ?", "Sois honnête : c’est là que ton diagnostic doit t’aider en premier.", [
+      ["ignored", "Être ignorée comme si je n’avais jamais compté"], ["another", "Imaginer qu’il peut être avec une autre femme"], ["tried", "Avoir tout essayé et sentir que rien ne fonctionne"], ["lose", "Avoir peur d’agir et de le perdre définitivement"],
     ]),
-    q("feeling", "Blocage", "Comment te sens-tu aujourd’hui ?", "Ton état émotionnel influence chaque message.", [
-      ["hope", "Triste, mais avec de l’espoir"], ["anxious", "Anxieuse presque tous les jours"], ["angry", "En colère contre lui"], ["numb", "Fatiguée de souffrir"], ["determined", "Déterminée à le reconquérir"],
+    q("why", "Blocage", "Pourquoi crois-tu ne pas encore l’avoir reconquis ?", "Ton blocage principal définit tes premières phrases.", [
+      ["words", "Je ne sais pas quoi dire ni quand parler"], ["image", "Il garde encore une image négative de moi"], ["people", "D’autres personnes interfèrent"], ["unknown", "Je ne connais vraiment pas la raison"],
     ]),
-    q("thinkingtime", "Blocage", "Depuis combien de temps penses-tu à lui ?", "Plus l’attente dure, plus le silence pèse.", [
-      ["days", "Quelques jours"], ["weeks", "Quelques semaines"], ["months", "Des mois"], ["always", "Je n’ai jamais arrêté"],
+    q("feeling", "Blocage", "Comment te sens-tu quand tu penses à la fin de la relation ?", "Ton état émotionnel influence chaque message.", [
+      ["sad", "Tristesse profonde"], ["anxious", "Anxiété et urgence"], ["angry", "Colère ou frustration"], ["hope", "J’ai encore de l’espoir"],
     ]),
-    q("frequency", "Blocage", "À quelle fréquence penses-tu à lui ?", "Cela nous aide à doser le rythme de tes prochaines phrases.", [
-      ["sometimes", "Parfois, quand quelque chose me le rappelle"], ["daily", "Tous les jours"], ["constant", "Presque tout le temps"], ["night", "Surtout le soir, quand je suis seule"],
+    q("frequency", "Blocage", "À quelle fréquence revis-tu les moments de la relation ou vérifies-tu ses réseaux ?", "Cela nous aide à doser le rythme de tes prochaines phrases.", [
+      ["daily", "Tous les jours"], ["weekly", "Quelques fois par semaine"], ["rarely", "Rarement"], ["never", "Je ne fais pas ça"],
     ]),
-    q("commitment", "Objectif", "Qu’es-tu prête à faire pour le récupérer ?", "Sans t’humilier et sans courir après lui.", [
-      ["all", "Tout ce qu’il faut, sans me perdre"], ["guided", "Suivre un plan clair, pas à pas"], ["careful", "Avancer doucement, à mon rythme"],
+    q("anxiety", "Profil", "Cette situation affecte-t-elle d’autres domaines de ta vie ?", "Dernière ligne droite avant ton diagnostic.", [
+      ["emotional", "Ma santé émotionnelle"], ["work", "Mon travail et ma concentration"], ["sleep", "Mon sommeil et ma routine"], ["all", "Toutes les options précédentes"],
     ]),
-    q("wish", "Objectif", "Que veux-tu le plus avec lui ?", "Ton objectif définit tes premières phrases.", [
-      ["back", "Qu’il revienne pour de vrai"], ["talk", "Qu’il me reparle normalement"], ["desire", "Qu’il me désire à nouveau"], ["respect", "Qu’il me respecte et me choisisse"], ["closure", "Comprendre et tourner la page si nécessaire"],
+    q("wish", "Objectif", "Quel résultat aimerais-tu le plus atteindre maintenant ?", "Ton objectif définit tes premières phrases.", [
+      ["rebuild", "Reconstruire la relation définitivement"], ["talk", "Qu’il me reparle"], ["feel", "Qu’il ressente à nouveau quelque chose pour moi"], ["path", "Comprendre s’il existe encore un chemin"],
     ]),
-    q("anxiety", "Profil", her ? `${her}, l’anxiété à cause de lui affecte-t-elle ton quotidien ?` : "L’anxiété à cause de lui affecte-t-elle ton quotidien ?", "Dernière question avant ton diagnostic.", [
-      ["yes", "Oui, presque tous les jours"], ["sometimes", "Parfois"], ["sleep", "Surtout mon sommeil"], ["no", "Non, je gère"],
+    q("commitment", "Profil", "S’il existait un plan clair, étape par étape, pourrais-tu le suivre sans agir sous l’impulsion ?", "Dernière question avant ton diagnostic.", [
+      ["yes", "Oui. Je ne veux plus continuer à me tromper"], ["anxiety", "Oui, mais mon anxiété me fait agir trop tôt"], ["fear", "J’ai peur de faire quelque chose de mal"], ["quick", "Je veux seulement une solution rapide"],
     ]),
-    q("style", "Profil", "Quel ton te ressemble le plus ?", "Tes phrases doivent sonner comme toi, pas comme un copier-coller.", [
+    q("style", "Profil", her ? `${her}, quel ton te ressemble le plus ?` : "Quel ton te ressemble le plus ?", "Tes phrases doivent sonner comme toi, pas comme un copier-coller.", [
       ["soft", "Douce et féminine"], ["confident", "Sûre de moi et mystérieuse"], ["direct", "Directe et honnête"], ["playful", "Légère et taquine"],
     ]),
   ];
