@@ -87,14 +87,13 @@ const branchQuestions: Record<Situation, Question> = {
 export function getQuestions(answers: Answers): Question[] {
   const situation = (answers.situation as Situation) || "distant";
   const her = answers.name?.trim();
-  const him = answers.hisName?.trim();
   return [
     situationQuestion,
     branchQuestions[situation],
     {
       id: "names", phase: "Situation", kind: "names",
       title: "Pour personnaliser ton diagnostic",
-      subtitle: "Ton prénom et le sien. Cela reste entre nous et sert uniquement à adapter tes phrases.",
+      subtitle: "Cela reste entre nous et sert uniquement à personnaliser ton diagnostic.",
     },
     {
       id: "blocker", phase: "Blocage", kind: "choice",
@@ -137,7 +136,7 @@ export function getQuestions(answers: Answers): Question[] {
     },
     {
       id: "frequency", phase: "Blocage", kind: "choice",
-      title: him ? `À quelle fréquence penses-tu à ${him} ?` : "À quelle fréquence penses-tu à lui ?",
+      title: "À quelle fréquence penses-tu à lui ?",
       subtitle: "Cela nous aide à doser le rythme de tes prochaines phrases.",
       options: [
         { id: "sometimes", label: "Parfois, quand quelque chose me le rappelle" },
@@ -181,7 +180,7 @@ export function getQuestions(answers: Answers): Question[] {
     },
     {
       id: "commitment", phase: "Profil", kind: "choice",
-      title: him ? `Qu’es-tu prête à faire pour rouvrir le lien avec ${him} ?` : "Qu’es-tu prête à faire pour rouvrir ce lien ?",
+      title: "Qu’es-tu prête à faire pour rouvrir ce lien ?",
       subtitle: "Dernière étape avant ton diagnostic personnalisé.",
       options: [
         { id: "all", label: "Tout ce qu’il faut, sans me perdre" },
