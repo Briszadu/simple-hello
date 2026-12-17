@@ -169,7 +169,7 @@ export const intro = {
   titleTail: "la dynamique.",
   sub: "Répondez à 9 questions et découvrez votre profil, votre principal blocage et les phrases adaptées à votre situation.",
   cta: "Commencer mon diagnostic",
-  meta: "9 questions · environ 2 minutes · sans inscription",
+  meta: "9 questions · environ 2 minutes",
 };
 
 export const feedbackByQuestion: Record<string, { title: string; text: string }> = {
