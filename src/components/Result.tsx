@@ -15,11 +15,21 @@ function emitCheckoutClick() {
   window.dispatchEvent(new CustomEvent("quiz:funnel", { detail: { name: "checkout_click" } }));
 }
 
-function Cta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function Cta({ children, className = "", ariaLabel }: { children: React.ReactNode; className?: string; ariaLabel?: string }) {
   return (
-    <a href={getCheckoutUrl()} onClick={emitCheckoutClick} data-checkout-cta="true" className={`btn-primary checkout-cta ${className}`}>
-      {children}<ArrowRight className="btn-arrow h-5 w-5" />
+    <a href={getCheckoutUrl()} onClick={emitCheckoutClick} data-checkout-cta="true" aria-label={ariaLabel} className={`btn-primary checkout-cta ${className}`}>
+      {children}<ArrowRight className="btn-arrow h-5 w-5 shrink-0" />
     </a>
+  );
+}
+
+function PriceCtaLabel() {
+  return (
+    <span aria-hidden="true" className="inline-flex items-baseline justify-center gap-2 whitespace-nowrap">
+      <span>Accéder pour</span>
+      <s className="text-[13px] font-semibold text-white/55 decoration-white/45 decoration-2">{offer.anchorPrice}</s>
+      <span>{offer.price}</span>
+    </span>
   );
 }
 
@@ -397,7 +407,11 @@ export default function Result({ answers, onRestart }: Props) {
         </div>
       </section>
 
-      <section className="mt-10"><Cta>Accéder pour {offer.price}</Cta></section>
+      <section className="mt-10">
+        <Cta className="!px-4" ariaLabel={`Accéder pour ${offer.price}, ancien prix ${offer.anchorPrice}`}>
+          <PriceCtaLabel />
+        </Cta>
+      </section>
 
       <footer className="mt-12 border-t border-white/10 pt-6 text-center text-xs leading-relaxed text-cream/45">
         <p className="font-semibold text-cream/65">{offer.name}</p>
@@ -416,8 +430,8 @@ export default function Result({ answers, onRestart }: Props) {
         style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
         aria-hidden={!showSticky}
       >
-        <a href={getCheckoutUrl()} onClick={emitCheckoutClick} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" className="btn-primary checkout-cta mx-auto !min-h-[50px] max-w-md !py-3">
-          Accéder pour {offer.price}<ArrowRight className="btn-arrow h-5 w-5" />
+        <a href={getCheckoutUrl()} onClick={emitCheckoutClick} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" aria-label={`Accéder pour ${offer.price}, ancien prix ${offer.anchorPrice}`} className="btn-primary checkout-cta mx-auto !min-h-[50px] max-w-md !px-4 !py-3">
+          <PriceCtaLabel /><ArrowRight className="btn-arrow h-5 w-5 shrink-0" />
         </a>
       </div>
 
