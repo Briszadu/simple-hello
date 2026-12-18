@@ -6,7 +6,7 @@ export const MEDIA_BASE = "https://media.atomicatmedia.net/u/xj1IHnuUmoMuHpRxPm6
 export const offer = {
   name: "Phrases de l'Obsession",
   price: "€9,90",
-  anchorPrice: "€29,90",
+  anchorPrice: "€197",
   guaranteeDays: 7,
 };
 
