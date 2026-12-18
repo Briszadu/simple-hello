@@ -40,14 +40,15 @@ function preloadStepImages() {
 
 export default function App() {
   const [blocked, setBlocked] = useState(false);
+  const [geoChecked, setGeoChecked] = useState(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("preview") === "marlon") { localStorage.setItem("preview-marlon", "1"); return; }
-    if (localStorage.getItem("preview-marlon") === "1") return;
+    if (params.get("preview") === "marlon") { localStorage.setItem("preview-marlon", "1"); setGeoChecked(true); return; }
+    if (localStorage.getItem("preview-marlon") === "1") { setGeoChecked(true); return; }
     fetch("https://ipapi.co/country/")
       .then((r) => r.text())
-      .then((country) => { if (country.trim() === "BR") setBlocked(true); })
-      .catch(() => {});
+      .then((country) => { if (country.trim() === "BR") setBlocked(true); setGeoChecked(true); })
+      .catch(() => { setGeoChecked(true); });
   }, []);
   const [{ screen, answers }, setState] = useState(initial);
   const timer = useRef<number>();
@@ -68,6 +69,14 @@ export default function App() {
 
   const go = useCallback((next: Screen) => setState((state) => ({ ...state, screen: next })), []);
 
+  if (!geoChecked) {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-6 text-center">
+        <p className="eyebrow">Phrases Obsession</p>
+        <p className="mt-4 text-cream/70">Chargement…</p>
+      </main>
+    );
+  }
   if (blocked) {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-6 text-center">
