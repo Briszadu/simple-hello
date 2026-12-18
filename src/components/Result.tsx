@@ -161,8 +161,8 @@ function MiniVsl() {
       <div className="mx-auto mt-6 w-full max-w-[320px] overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_25px_60px_rgba(0,0,0,.55)]">
         <video
           className="aspect-[9/16] w-full bg-black object-cover"
-          src="/mini-vsl.mp4"
-          poster="/mini-vsl-poster.jpg"
+          src="/video/mini-vsl-especialista-9x16.mp4"
+          poster="/video/mini-vsl-poster-v3.jpg"
           controls
           autoPlay
           muted
