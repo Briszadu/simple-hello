@@ -256,11 +256,11 @@ export const faq = [
   },
   {
     q: "Comment se passe le paiement ?",
-    a: "Le paiement est traité sur la page sécurisée Hotmart. Les moyens de paiement disponibles sont affichés au checkout selon votre pays. Vous recevez ensuite vos accès par e-mail.",
+    a: "Le paiement est traité sur la page de paiement sécurisée. Les moyens de paiement disponibles sont affichés au checkout selon ton pays. Tu reçois ensuite tes accès par e-mail.",
   },
   {
     q: "Y a-t-il une garantie ?",
-    a: "Oui. Tu disposes de 180 jours après l’achat pour demander un remboursement selon les conditions affichées au checkout Hotmart.",
+    a: "Oui. Tu disposes de 180 jours après l’achat pour demander un remboursement selon les conditions affichées au moment de l’achat.",
   },
   {
     q: "Est-ce un accompagnement thérapeutique ?",
