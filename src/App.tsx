@@ -39,6 +39,16 @@ function preloadStepImages() {
 }
 
 export default function App() {
+  const [blocked, setBlocked] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "marlon") { localStorage.setItem("preview-marlon", "1"); return; }
+    if (localStorage.getItem("preview-marlon") === "1") return;
+    fetch("https://ipapi.co/country/")
+      .then((r) => r.text())
+      .then((country) => { if (country.trim() === "BR") setBlocked(true); })
+      .catch(() => {});
+  }, []);
   const [{ screen, answers }, setState] = useState(initial);
   const timer = useRef<number>();
   const questions = useMemo(() => getQuestions(answers), [answers]);
@@ -58,6 +68,15 @@ export default function App() {
 
   const go = useCallback((next: Screen) => setState((state) => ({ ...state, screen: next })), []);
 
+  if (blocked) {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-6 text-center">
+        <p className="eyebrow">Phrases Obsession</p>
+        <h1 className="mt-4 text-3xl">Ce contenu n'est pas disponible dans ton pays.</h1>
+        <p className="mt-4 text-cream/70">Merci de ta visite.</p>
+      </main>
+    );
+  }
   if (screen === "intro") {
     return <Intro onStart={() => { emitQuizEvent("quiz_start", {}); go("q0"); }} />;
   }
