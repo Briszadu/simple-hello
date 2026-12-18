@@ -244,7 +244,7 @@ export const proofImages = [
 export const faq = [
   {
     q: "Qu’est-ce que je reçois exactement ?",
-    a: "Un accès immédiat au programme Phrases de l’Obsession : phrases organisées par situation, réponses selon sa réaction, conseils de timing et de ton, erreurs à éviter et plan d’application sur 7 jours. L’accès est envoyé par e-mail après confirmation du paiement.",
+    a: "Un accès immédiat au Code de la Reconquête et à l’application Phrases Obsession : les 3 phases (Récupération, Réallumage, Réattraction), les 4 techniques nommées, le mode SOS, le simulateur de conversation, le plan de 7 jours et le journal. L’accès est envoyé par e-mail après confirmation du paiement.",
   },
   {
     q: "Est-ce adapté à ma situation ?",
