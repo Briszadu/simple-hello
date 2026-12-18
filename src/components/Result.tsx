@@ -164,8 +164,10 @@ function MiniVsl() {
           src="/mini-vsl.mp4"
           poster="/mini-vsl-poster.jpg"
           controls
+          autoPlay
+          muted
           playsInline
-          preload="metadata"
+          preload="auto"
           onTimeUpdate={(e) => { if (e.currentTarget.currentTime >= 52) setShowCta(true); }}
           onEnded={() => setShowCta(true)}
         />
