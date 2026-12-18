@@ -280,9 +280,9 @@ export default function Result({ answers, onRestart }: Props) {
         <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
           <Rose className="h-9 w-9" />
         </div>
-        <h1 className="mt-5 text-[2.15rem] leading-tight">Voici dans quelle phase il se trouve vraiment</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre qu’un geste impulsif maintenant peut transformer la distance en rejet définitif. Mais il existe une façon précise de rouvrir cette connexion — sans supplier, sans t’humilier et sans répéter les erreurs qui l’ont éloigné.</p>
-        <p className="mt-5 text-center text-[15px] font-bold leading-relaxed text-cream"><span className="text-wine underline">APPRENDS</span> : à lui faire regretter d’avoir terminé en moins de 9 jours, en libérant 2 neurotransmetteurs primitifs liés au regret et au désir.</p>
+        <h1 className="mt-5 text-[2.15rem] leading-tight">Il peut regretter, penser à toi sans arrêt et revenir de lui-même</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il existe un code de phrases et de techniques psychologiques pour inverser la dynamique : il regrette, il pense à toi, il revient — sans que tu supplies, sans te changer, en quelques jours.</p>
+        <p className="mt-5 text-center text-[15px] font-bold leading-relaxed text-cream"><span className="text-wine underline">LE CODE</span> : 3 phases, 4 techniques nommées et une application qui te dit exactement quoi envoyer, quand l'envoyer et quoi répondre ensuite.</p>
         <p className="mt-4 font-display text-xl font-bold text-gold-light">Profil : {profile.archetype}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-cream/75">{profile.summary}</p>
         <div className="mt-5 grid grid-cols-2 gap-2 text-left text-[13px]">
@@ -314,11 +314,11 @@ export default function Result({ answers, onRestart }: Props) {
       <section className="mt-8" aria-labelledby="phrase-preview">
         <h2 id="phrase-preview" className="text-center text-3xl">Ta première phrase</h2>
         <div className="glass mt-5 p-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-gold"><Message className="h-4 w-4" /> Aperçu adapté à votre situation</p>
+          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-gold"><Message className="h-4 w-4" /> Aperçu adapté à ta situation</p>
           <blockquote className="mt-4 font-display text-[1.45rem] italic leading-snug text-cream">{phrasePreview[situation]}</blockquote>
           <div className="relative mt-5">
             <div className="space-y-2" aria-label="Contenu débloqué dans le programme">
-              {["La phrase de relance si sa réponse reste vague", "La réponse à envoyer s’il se rapproche", "Le message à éviter dans votre situation"].map((item) => (
+              {["La phrase de relance si sa réponse reste vague", "La réponse à envoyer s’il se rapproche", "Les 6 phrases interdites dans ta situation"].map((item) => (
                 <p key={item} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-cream/60">
                   <Lock className="h-4 w-4 shrink-0 text-gold" /><span className="select-none blur-[1.5px]">{item}</span>
                 </p>
@@ -329,12 +329,12 @@ export default function Result({ answers, onRestart }: Props) {
               onClick={emitCheckoutClick}
               data-checkout-cta="true"
               className="locked-phrases-cta checkout-cta !px-3.5 !py-2.5"
-              aria-label={`Débloquer les 47 phrases pour ${offer.price}, ancien prix ${offer.anchorPrice}`}
+              aria-label={`Débloquer le Code + l'application pour ${offer.price}, ancien prix ${offer.anchorPrice}`}
             >
               <span aria-hidden="true" className="flex flex-col items-center gap-1 leading-none">
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Unlock className="h-4 w-4 shrink-0 text-gold-light" />
-                  <span>Débloquer les 47 phrases</span>
+                  <span>Débloquer le Code + l'application</span>
                 </span>
                 <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
                   <s className="text-[11px] font-semibold text-cream/50 decoration-cream/40 decoration-2">{offer.anchorPrice}</s>
@@ -348,9 +348,9 @@ export default function Result({ answers, onRestart }: Props) {
 
       <section className="glass mt-8 border-gold/35 p-5" aria-labelledby="offre-resume">
         <p className="eyebrow text-center">Ce que tu reçois immédiatement</p>
-        <h2 id="offre-resume" className="mt-3 text-center text-2xl">47 phrases + plan d’application 7 jours</h2>
+        <h2 id="offre-resume" className="mt-3 text-center text-2xl">Le Code de la Reconquête + application complète</h2>
         <ul className="mt-4 space-y-2 text-sm text-cream/75">
-          {["Phrases par situation et réponses selon sa réaction", "Timing, ton et messages à éviter", "Accès immédiat par e-mail après le paiement"].map((item) => (
+          {["3 phases : Récupération, Réallumage, Réattraction", "4 techniques : Message restaurateur, Technique Alpha, les 6 phrases interdites, Mystère irrésistible", "Application avec mode SOS, simulateur, plan de 7 jours et journal — accès immédiat par e-mail"].map((item) => (
             <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{item}</li>
           ))}
         </ul>
@@ -359,7 +359,7 @@ export default function Result({ answers, onRestart }: Props) {
           <p className="font-display text-4xl font-bold text-gold-light">{offer.price}</p>
         </div>
         <p className="mt-1 text-center text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
-        <div className="mt-5"><Cta>Je veux mes phrases — accès immédiat</Cta></div>
+        <div className="mt-5"><Cta>Je veux le Code et l'application — accès immédiat</Cta></div>
         <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs leading-relaxed text-cream/70">
           <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours selon les conditions Hotmart
         </p>
@@ -382,7 +382,7 @@ export default function Result({ answers, onRestart }: Props) {
       </section>
 
       <section className="mt-12" aria-labelledby="programme">
-        <h2 id="programme" className="text-center text-3xl">Dans le programme</h2>
+        <h2 id="programme" className="text-center text-3xl">Dans l'application</h2>
         <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-relaxed text-cream/60">
           Un espace simple pour savoir quoi écrire, quand l’envoyer et comment répondre.
         </p>
@@ -428,14 +428,14 @@ export default function Result({ answers, onRestart }: Props) {
             <Rose className="rose-pulse h-9 w-9" />
           </div>
           <p className="eyebrow relative mt-4">Accès immédiat</p>
-          <h2 id="offre" className="relative mt-3 text-[1.8rem]">Obtenez le programme {offer.name}</h2>
+          <h2 id="offre" className="relative mt-3 text-[1.8rem]">Obtiens le Code et l'application {offer.name}</h2>
           <p className="relative mx-auto mt-3 max-w-sm text-sm leading-relaxed text-cream/65">Phrases par situation, réponses selon sa réaction, timing, erreurs à éviter et plan d’application sur 7 jours.</p>
           <div className="relative mt-6 flex items-baseline justify-center gap-3">
             <s className="font-display text-xl font-semibold text-cream/40 decoration-cream/35 decoration-2" aria-label={`Ancien prix ${offer.anchorPrice}`}>{offer.anchorPrice}</s>
             <p className="font-display text-6xl font-bold text-gold-light">{offer.price}</p>
           </div>
           <p className="relative mt-1 text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
-          <div className="relative mt-6"><Cta className="btn-primary--hero">Je veux mes phrases — accès immédiat</Cta></div>
+          <div className="relative mt-6"><Cta className="btn-primary--hero">Je veux le Code et l'application — accès immédiat</Cta></div>
           <p className="relative mt-4 flex items-center justify-center gap-2 text-xs leading-relaxed text-cream/65">
             <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours selon les conditions Hotmart
           </p>
