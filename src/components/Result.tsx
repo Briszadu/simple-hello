@@ -108,36 +108,33 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
             </span>
           </div>
 
-          <div aria-hidden className="mt-3 flex items-center gap-3 border-b border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur">
-            <span className="text-lg leading-none text-[#0a84ff]">‹</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#8e8e93] to-[#48484a] text-[13px] font-bold text-white">L</span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-semibold text-white">Phrases Obsession</span>
-              <span className="block text-[10px] text-white/45">ton application personnelle</span>
-            </span>
-            <span className="text-[15px] text-[#0a84ff]">☎</span>
-          </div>
-
-          <div key={step} className="app-demo-screen flex min-h-0 flex-1 flex-col px-4 pb-4 pt-4" aria-hidden>
-            <p className="text-center text-[10px] font-medium text-white/40">Aujourd’hui 21:47</p>
-            <p className="mt-3 text-[9px] font-bold uppercase tracking-[.2em] text-gold">{screen.eyebrow}</p>
-            <p className="mt-1 font-display text-[1.3rem] font-bold leading-tight text-cream">{screen.title}</p>
-
-            <div className="mt-5 max-w-[86%] self-start rounded-[20px] rounded-bl-md bg-[#26262c] px-4 py-3 shadow-sm">
-              <p className="text-[13px] leading-relaxed text-white/92">{screen.body}</p>
+          <div key={step} className="app-demo-screen flex min-h-0 flex-1 flex-col bg-[#170a0e] px-3 pb-3 pt-2" aria-hidden>
+            <div className="flex items-center justify-center gap-4 text-[10px] font-bold text-cream/55">
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-white">Pour toi</span><span>Urgence</span><span>Plan 7j</span><span className="text-gold">⚡</span>
             </div>
-            <p className="mt-2 pl-1 text-[11px] leading-relaxed text-cream/55">{screen.note}</p>
-
-            <div className="mt-auto">
-              <div className="mb-3 ml-auto max-w-[78%] rounded-[20px] rounded-br-md bg-gradient-to-b from-[#0a84ff] to-[#0066d6] px-4 py-2.5 text-right shadow-sm">
-                <p className="text-[12px] font-medium text-white">{screen.button}</p>
+            <div className="relative mt-3 flex-1 overflow-hidden rounded-[24px] border border-white/10">
+              <img src={`/images/step-${step === 0 ? 1 : step === 1 ? 8 : 14}.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#3d0d1d]/35 via-[#170a0e]/35 to-black/90" />
+              <div className="relative flex h-full flex-col p-4">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="rounded-full bg-black/55 px-2 py-1 text-[8px] font-extrabold uppercase tracking-wider text-white">{screen.eyebrow}</span>
+                  <span className="rounded-full bg-black/55 px-2 py-1 text-[8px] font-extrabold uppercase tracking-wider text-gold-light">Le Code</span>
+                </div>
+                <div className="mt-auto">
+                  <p className="font-display text-[1.25rem] font-bold leading-tight text-white">{screen.title}</p>
+                  <p className="mt-2 text-[12px] leading-relaxed text-white/90">{screen.body}</p>
+                  <p className="mt-2 text-[10px] leading-relaxed text-cream/65">{screen.note}</p>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-lg leading-none text-white/70">+</span>
-                <span className="flex h-9 flex-1 items-center rounded-full border border-white/15 px-3.5 text-[12px] text-white/35">Message…</span>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0a84ff] text-[13px] font-bold text-white">↑</span>
-              </div>
-              <div className="mx-auto mt-3 h-1 w-28 rounded-full bg-white/70" />
+            </div>
+            <div className="mt-3 flex items-center justify-center gap-5">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-lg text-rose-300">✕</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-sky-400">★</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-lg text-emerald-400">♥</span>
+            </div>
+            <p className="mt-1.5 text-center text-[9px] text-cream/50">✕ passer · ★ garder · ♥ copier la phrase</p>
+            <div className="mt-2 flex items-center justify-between rounded-full border border-white/10 bg-black/35 px-2 py-1.5 text-[8px] font-bold text-cream/60">
+              <span className="rounded-full bg-wine px-2 py-1 text-white">Accueil</span><span>⚡ SOS</span><span>★ Phrases</span><span>Simuler</span><span>Plan</span><span>Journal</span>
             </div>
           </div>
         </div>
