@@ -154,23 +154,45 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
 
 function MiniVsl() {
   const [showCta, setShowCta] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const start = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = false;
+    v.currentTime = 0;
+    void v.play();
+    setStarted(true);
+  };
   return (
     <section className="mt-8" aria-labelledby="mini-vsl">
       <p className="eyebrow text-center">Avant de lui écrire</p>
       <h2 id="mini-vsl" className="mt-3 text-center text-3xl">Écoute ceci, 60 secondes</h2>
-      <div className="mx-auto mt-6 w-full max-w-[320px] overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_25px_60px_rgba(0,0,0,.55)]">
+      <div className="relative mx-auto mt-6 w-full max-w-[320px] overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_25px_60px_rgba(0,0,0,.55)]">
         <video
+          ref={videoRef}
           className="aspect-[9/16] w-full bg-black object-cover"
           src="/video/mini-vsl-especialista-9x16.mp4"
           poster="/video/mini-vsl-poster-v3.jpg"
-          controls
           autoPlay
           muted
           playsInline
           preload="auto"
-          onTimeUpdate={(e) => { if (e.currentTarget.currentTime >= 52) setShowCta(true); }}
+          onTimeUpdate={(e) => {
+            const v = e.currentTarget;
+            if (v.duration) setProgress(Math.min(100, (v.currentTime / v.duration) * 100));
+            if (v.currentTime >= 52) setShowCta(true);
+          }}
           onEnded={() => setShowCta(true)}
         />
+        {!started && (
+          <button type="button" onClick={start} className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/35 text-cream" aria-label="Lire la vidéo avec le son">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gold text-3xl text-black shadow-[0_0_40px_rgba(212,175,55,.55)]">▶</span>
+            <span className="rounded-full bg-black/70 px-4 py-2 text-sm font-semibold">🔊 Touche pour activer le son</span>
+          </button>
+        )}
+        <div className="absolute bottom-0 left-0 h-1.5 bg-gold transition-[width] duration-300" style={{ width: `${progress}%` }} />
       </div>
       <div className={`mx-auto mt-5 max-w-[320px] transition-all duration-700 ${showCta ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
         <Cta>Accéder au code maintenant</Cta>
