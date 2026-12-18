@@ -152,6 +152,32 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
   );
 }
 
+function MiniVsl() {
+  const [showCta, setShowCta] = useState(false);
+  return (
+    <section className="mt-8" aria-labelledby="mini-vsl">
+      <p className="eyebrow text-center">Avant de lui écrire</p>
+      <h2 id="mini-vsl" className="mt-3 text-center text-3xl">Écoute ceci, 60 secondes</h2>
+      <div className="mx-auto mt-6 w-full max-w-[320px] overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_25px_60px_rgba(0,0,0,.55)]">
+        <video
+          className="aspect-[9/16] w-full bg-black object-cover"
+          src="/mini-vsl.mp4"
+          poster="/mini-vsl-poster.jpg"
+          controls
+          playsInline
+          preload="metadata"
+          onTimeUpdate={(e) => { if (e.currentTarget.currentTime >= 52) setShowCta(true); }}
+          onEnded={() => setShowCta(true)}
+        />
+      </div>
+      <div className={`mx-auto mt-5 max-w-[320px] transition-all duration-700 ${showCta ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
+        <Cta>Accéder au code maintenant</Cta>
+        <p className="mt-2 text-center text-xs text-cream/60">{offer.anchorPrice} → {offer.price} · garantie {offer.guaranteeDays} jours</p>
+      </div>
+    </section>
+  );
+}
+
 function LeadCapture({ answers }: { answers: Answers }) {
   const endpoint = import.meta.env.VITE_LEAD_ENDPOINT as string | undefined;
   const [email, setEmail] = useState("");
@@ -307,6 +333,8 @@ export default function Result({ answers, onRestart }: Props) {
           ))}
         </div>
       </section>
+
+      <MiniVsl />
 
       <section className="mt-8" aria-labelledby="phrase-preview">
         <h2 id="phrase-preview" className="text-center text-3xl">Ta première phrase</h2>
