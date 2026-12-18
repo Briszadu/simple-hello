@@ -343,7 +343,15 @@ export default function Result({ answers, onRestart }: Props) {
         </div>
       </section>
 
-      <section className="glass mt-8 border-gold/35 p-5" aria-labelledby="offre-resume">
+      <section className="mt-10" aria-labelledby="app-apercu">
+        <p className="eyebrow text-center">Voici ton application</p>
+        <h2 id="app-apercu" className="mt-3 text-center text-3xl">Le Code, dans ta poche</h2>
+        <div className="mt-7">
+          <AppDemo answers={answers} situation={situation} plan={profile.plan} />
+        </div>
+      </section>
+
+      <section className="glass mt-10 border-gold/35 p-5" aria-labelledby="offre-resume">
         <p className="eyebrow text-center">Ce que tu reçois immédiatement</p>
         <h2 id="offre-resume" className="mt-3 text-center text-2xl">Le Code de la Reconquête + application complète</h2>
         <ul className="mt-4 space-y-2 text-sm text-cream/75">
@@ -383,9 +391,6 @@ export default function Result({ answers, onRestart }: Props) {
         <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-relaxed text-cream/60">
           Un espace simple pour savoir quoi écrire, quand l’envoyer et comment répondre.
         </p>
-        <div className="mt-7">
-          <AppDemo answers={answers} situation={situation} plan={profile.plan} />
-        </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {modules.map((module) => (
             <article key={module.title} className="glass p-4">
