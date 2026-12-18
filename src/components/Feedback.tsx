@@ -9,7 +9,7 @@ export default function Feedback({ title, text, onContinue }: Props) {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-light">
           <Rose className="h-8 w-8" />
         </span>
-        <p className="eyebrow mt-4">Votre diagnostic avance</p>
+        <p className="eyebrow mt-4">Ton diagnostic avance</p>
         <h1 className="mt-2.5 text-3xl">{title}</h1>
         <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-cream/70">{text}</p>
         <button onClick={onContinue} className="btn-primary mt-6">
