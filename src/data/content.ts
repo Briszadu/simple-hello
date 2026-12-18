@@ -155,19 +155,19 @@ export const intro = {
 
 export const feedbackByQuestion: Record<string, { title: string; text: string }> = {
   situation: {
-    title: "Votre point de départ est clair",
-    text: "La suite du quiz s’adapte maintenant à votre situation, au lieu de vous donner un résultat générique.",
+    title: "Ton point de départ est clair",
+    text: "La suite du quiz s’adapte maintenant à ta situation, au lieu de te donner un résultat générique.",
   },
   blocker: {
-    title: "Votre blocage principal se dessine",
-    text: "Ce n’est pas seulement une question de phrase : le ton, le timing et ce que vous évitez de dire comptent autant.",
+    title: "Ton blocage principal se dessine",
+    text: "Ce n’est pas seulement une question de phrase : le ton, le timing et ce que tu évites de dire comptent autant.",
   },
   scenario: {
-    title: "Votre style de réponse est identifié",
-    text: "Votre profil tiendra compte de votre réflexe actuel pour vous proposer une formulation plus juste, sans vous faire jouer un personnage.",
+    title: "Ton style de réponse est identifié",
+    text: "Ton profil tiendra compte de ton réflexe actuel pour te proposer une formulation plus juste, sans te faire jouer un personnage.",
   },
   duration: {
-    title: "Le rythme de votre plan est défini",
+    title: "Le rythme de ton plan est défini",
     text: "Selon la durée de la situation, la relance doit être progressive ou plus affirmée. Ton plan de 7 jours en tiendra compte.",
   },
 };
@@ -248,7 +248,7 @@ export const faq = [
   },
   {
     q: "Est-ce adapté à ma situation ?",
-    a: "Le programme couvre plusieurs contextes : nouvelle rencontre, homme distant, couple en perte de complicité et reprise de contact avec un ex. Votre résultat de quiz indique par où commencer.",
+    a: "Le programme couvre plusieurs contextes : nouvelle rencontre, homme distant, couple en perte de complicité et reprise de contact avec un ex. Ton résultat de quiz indique par où commencer.",
   },
   {
     q: "Dois-je jouer un rôle ou manipuler l’autre ?",
