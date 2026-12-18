@@ -41,24 +41,24 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
 
   const screens = [
     {
-      eyebrow: "Son message",
-      title: "Il reste vague",
-      body: "« On verra cette semaine. »",
-      note: "Ne relancez pas tout de suite.",
-      button: "Voir la phrase",
+      eyebrow: "Pour toi · Le Code",
+      title: "Ta phrase du moment",
+      body: phrasePreview[situation],
+      note: "✕ passer · ★ garder · ♥ copier",
+      button: "Voir le mode SOS",
     },
     {
-      eyebrow: "Ta phrase",
-      title: "Réponse recommandée",
-      body: phrasePreview[situation],
-      note: `Ton ${styleLabels[answers.style] || "naturel et juste"}`,
+      eyebrow: "Mode SOS",
+      title: "Tu es sur le point de lui écrire ?",
+      body: "Respire 30 secondes. L'application choisit les bons mots selon ton humeur et sa phase.",
+      note: "Ne relance jamais sous l'impulsion.",
       button: "Voir le plan",
     },
     {
-      eyebrow: "Plan 7 jours",
-      title: "Avancer en douceur",
+      eyebrow: "Plan 7 jours · 3 phases",
+      title: "Récupération → Réattraction",
       body: plan[0]?.title || "Poser les bases",
-      note: "Puis un pas simple chaque jour.",
+      note: "4 techniques nommées, un pas simple chaque jour.",
       button: "Recommencer",
     },
   ];
@@ -91,7 +91,7 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
       <div
         className="relative mx-auto w-full rounded-[3rem] bg-gradient-to-b from-[#4a4a52] via-[#1c1c22] to-[#3a3a42] p-[10px] shadow-[0_30px_70px_rgba(0,0,0,.65),inset_0_1px_1px_rgba(255,255,255,.35)]"
         role="img"
-        aria-label="Aperçu du programme sur un téléphone : son message, la phrase recommandée et le plan de 7 jours"
+        aria-label="Aperçu de l’application : deck de phrases, mode SOS et plan de 7 jours"
       >
         <div aria-hidden className="absolute -left-[2px] top-28 h-10 w-[3px] rounded-l bg-[#55555f]" />
         <div aria-hidden className="absolute -left-[2px] top-44 h-14 w-[3px] rounded-l bg-[#55555f]" />
@@ -112,8 +112,8 @@ function AppDemo({ answers, situation, plan }: { answers: Answers; situation: st
             <span className="text-lg leading-none text-[#0a84ff]">‹</span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#8e8e93] to-[#48484a] text-[13px] font-bold text-white">L</span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-semibold text-white">Lui</span>
-              <span className="block text-[10px] text-white/45">en ligne il y a 2 h</span>
+              <span className="block truncate text-[13px] font-semibold text-white">Phrases Obsession</span>
+              <span className="block text-[10px] text-white/45">ton application personnelle</span>
             </span>
             <span className="text-[15px] text-[#0a84ff]">☎</span>
           </div>
