@@ -182,9 +182,9 @@ function MiniVsl() {
           onTimeUpdate={(e) => {
             const v = e.currentTarget;
             if (v.duration) setProgress(Math.min(100, (v.currentTime / v.duration) * 100));
-            if (v.currentTime >= 52) setShowCta(true);
+            if (v.currentTime >= 52) { setShowCta(true); window.dispatchEvent(new Event("mini-vsl-cta")); }
           }}
-          onEnded={() => setShowCta(true)}
+          onEnded={() => { setShowCta(true); window.dispatchEvent(new Event("mini-vsl-cta")); }}
         />
         {!started && (
           <button type="button" onClick={start} className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/35 text-cream" aria-label="Lire la vidéo avec le son">
@@ -301,7 +301,9 @@ function LegalModal({ kind, onClose }: { kind: LegalKind; onClose: () => void })
 
 export default function Result({ answers, onRestart }: Props) {
   const offerRef = useRef<HTMLElement>(null);
+  const vslCtaRef = useRef(false);
   const [showSticky, setShowSticky] = useState(false);
+  const [vslCta, setVslCta] = useState(false);
   const [legal, setLegal] = useState<LegalKind | null>(null);
   const profile = useMemo(() => buildProfile(answers), [answers]);
   const situation = answers.situation || "distant";
@@ -311,13 +313,15 @@ export default function Result({ answers, onRestart }: Props) {
     if (!element) return;
     let past = false;
     let inView = false;
-    const update = () => setShowSticky((current) => { const next = past && !inView; return current === next ? current : next; });
+    const update = () => setShowSticky((current) => { const next = vslCtaRef.current && past && !inView; return current === next ? current : next; });
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: 0.12 });
     observer.observe(element);
     const onScroll = () => { past = window.scrollY > 520; update(); };
     window.addEventListener("scroll", onScroll, { passive: true });
+    const onVslCta = () => { vslCtaRef.current = true; setVslCta(true); update(); };
+    window.addEventListener("mini-vsl-cta", onVslCta);
     onScroll();
-    return () => { observer.disconnect(); window.removeEventListener("scroll", onScroll); };
+    return () => { observer.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("mini-vsl-cta", onVslCta); };
   }, []);
 
   return (
@@ -535,15 +539,6 @@ export default function Result({ answers, onRestart }: Props) {
         <p className="mt-3">© {new Date().getFullYear()} {offer.name}. Tous droits réservés.</p>
       </footer>
 
-      <div
-        className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-ink/92 px-4 pb-3 backdrop-blur-md transition-transform duration-300 sm:hidden ${showSticky ? "translate-y-0" : "-translate-y-full"}`}
-        style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
-        aria-hidden={!showSticky}
-      >
-        <a href={getCheckoutUrl()} onClick={emitCheckoutClick} tabIndex={showSticky ? 0 : -1} data-checkout-cta="true" aria-label={`Accéder pour ${offer.price}, ancien prix ${offer.anchorPrice}`} className="btn-primary checkout-cta mx-auto !min-h-[50px] max-w-md !px-4 !py-3">
-          <PriceCtaLabel /><ArrowRight className="btn-arrow h-5 w-5 shrink-0" />
-        </a>
-      </div>
 
       {legal && <LegalModal kind={legal} onClose={() => setLegal(null)} />}
     </main>
