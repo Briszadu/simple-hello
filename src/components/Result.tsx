@@ -218,7 +218,7 @@ function LegalModal({ kind, onClose }: { kind: LegalKind; onClose: () => void })
       title: "Conditions",
       paragraphs: [
         "Phrases de l’Obsession est un programme éducatif numérique sur la communication relationnelle. Il ne constitue ni une thérapie, ni un avis médical ou psychologique, et ne garantit aucun résultat dans une relation.",
-        "Le prix, les moyens de paiement, les conditions d’accès et la garantie de 7 jours applicables sont ceux affichés sur la page de paiement Hotmart au moment de l’achat. L’accès est personnel et envoyé par e-mail après confirmation du paiement.",
+        "Le prix, les moyens de paiement, les conditions d’accès et la garantie de 180 jours applicable sont ceux affichés sur la page de paiement Hotmart au moment de l’achat. L’accès est personnel et envoyé par e-mail après confirmation du paiement.",
         "Vous restez responsable de vos messages et de vos décisions. Respectez toujours vos limites, celles de l’autre personne et la loi applicable.",
       ],
     },

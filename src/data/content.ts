@@ -7,7 +7,7 @@ export const offer = {
   name: "Phrases de l'Obsession",
   price: "€9,90",
   anchorPrice: "€197",
-  guaranteeDays: 7,
+  guaranteeDays: 180,
 };
 
 export type Situation = "single" | "distant" | "passion" | "ex";
@@ -260,7 +260,7 @@ export const faq = [
   },
   {
     q: "Y a-t-il une garantie ?",
-    a: "Oui. Vous disposez de 7 jours après l’achat pour demander un remboursement selon les conditions affichées au checkout Hotmart.",
+    a: "Oui. Tu disposes de 180 jours après l’achat pour demander un remboursement selon les conditions affichées au checkout Hotmart.",
   },
   {
     q: "Est-ce un accompagnement thérapeutique ?",
