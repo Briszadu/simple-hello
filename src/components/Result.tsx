@@ -218,14 +218,14 @@ function LegalModal({ kind, onClose }: { kind: LegalKind; onClose: () => void })
       title: "Conditions",
       paragraphs: [
         "Phrases de l’Obsession est un programme éducatif numérique sur la communication relationnelle. Il ne constitue ni une thérapie, ni un avis médical ou psychologique, et ne garantit aucun résultat dans une relation.",
-        "Le prix, les moyens de paiement, les conditions d’accès et la garantie de 180 jours applicable sont ceux affichés sur la page de paiement Hotmart au moment de l’achat. L’accès est personnel et envoyé par e-mail après confirmation du paiement.",
+        "Le prix, les moyens de paiement, les conditions d’accès et la garantie de 180 jours applicable sont ceux affichés sur la page de paiement sécurisée au moment de l’achat. L’accès est personnel et envoyé par e-mail après confirmation du paiement.",
         "Vous restez responsable de vos messages et de vos décisions. Respectez toujours vos limites, celles de l’autre personne et la loi applicable.",
       ],
     },
     support: {
       title: "Support",
       paragraphs: [
-        "Pour une question sur votre achat, votre accès ou un remboursement, utilisez le lien d’assistance présent dans l’e-mail de confirmation Hotmart ou dans votre espace acheteur Hotmart. Conservez votre e-mail d’achat et la référence de transaction pour faciliter le traitement.",
+        "Pour une question sur votre achat, votre accès ou un remboursement, utilisez le lien d’assistance présent dans l’e-mail de confirmation ou dans ton espace acheteuse. Conservez votre e-mail d’achat et la référence de transaction pour faciliter le traitement.",
         "Pour une question sur le contenu du programme, répondez à l’e-mail de livraison de vos accès. Ne transmettez jamais votre mot de passe ou vos coordonnées bancaires par message.",
       ],
     },
@@ -361,7 +361,7 @@ export default function Result({ answers, onRestart }: Props) {
         <p className="mt-1 text-center text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
         <div className="mt-5"><Cta>Je veux le Code et l'application — accès immédiat</Cta></div>
         <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs leading-relaxed text-cream/70">
-          <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours selon les conditions Hotmart
+          <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours sans risque
         </p>
       </section>
 
@@ -437,10 +437,10 @@ export default function Result({ answers, onRestart }: Props) {
           <p className="relative mt-1 text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
           <div className="relative mt-6"><Cta className="btn-primary--hero">Je veux le Code et l'application — accès immédiat</Cta></div>
           <p className="relative mt-4 flex items-center justify-center gap-2 text-xs leading-relaxed text-cream/65">
-            <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours selon les conditions Hotmart
+            <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours sans risque
           </p>
           <ul className="relative mt-5 space-y-2 text-left text-sm text-cream/75">
-            {["Checkout sécurisé hébergé par Hotmart", "Moyens de paiement affichés selon votre pays", "Programme éducatif, sans promesse de résultat garanti"].map((item) => (
+            {["Paiement 100% sécurisé", "Moyens de paiement affichés selon ton pays", "Programme éducatif, sans promesse de résultat garanti"].map((item) => (
               <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{item}</li>
             ))}
           </ul>
