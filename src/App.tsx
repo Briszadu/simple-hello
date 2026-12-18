@@ -45,9 +45,11 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("preview") === "marlon") { localStorage.setItem("preview-marlon", "1"); setGeoChecked(true); return; }
     if (localStorage.getItem("preview-marlon") === "1") { setGeoChecked(true); return; }
+    const cached = localStorage.getItem("geo-country");
+    if (cached) { if (cached === "BR") setBlocked(true); setGeoChecked(true); return; }
     fetch("https://ipapi.co/country/")
       .then((r) => r.text())
-      .then((country) => { if (country.trim() === "BR") setBlocked(true); setGeoChecked(true); })
+      .then((country) => { const c = country.trim(); if (c) localStorage.setItem("geo-country", c); if (c === "BR") setBlocked(true); setGeoChecked(true); })
       .catch(() => { setGeoChecked(true); });
   }, []);
   const [{ screen, answers }, setState] = useState(initial);
