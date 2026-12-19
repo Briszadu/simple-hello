@@ -326,7 +326,7 @@ export default function Result({ answers, onRestart }: Props) {
       <section className="animate-fade-up text-center">
         <p className="eyebrow">● Diagnostic de ton cas{answers.name ? ` · ${answers.name}` : ""}</p>
         <h1 className="mt-5 text-[2.15rem] leading-tight">Il est en train de fermer la porte</h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre que le moindre geste impulsif peut transformer la distance en blocage définitif. Si tu essaies de régler ça dans le désespoir, tu risques de renforcer exactement l'image qui l'a éloigné.</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-cream/75">{answers.hisName ? `Le silence de ${answers.hisName}` : "Son silence"} ne veut pas dire que tout est fini. Il montre que le moindre geste impulsif peut transformer la distance en blocage définitif. Si tu essaies de régler ça dans le désespoir, tu risques de renforcer exactement l'image qui l'a éloigné.</p>
       </section>
       <MiniVsl />
       <p className="mt-5 text-center font-display text-[1.55rem] font-bold leading-snug text-cream"><span className="text-gold-light underline decoration-gold/60 underline-offset-4">RÉVÉLÉ :</span> 2 déclencheurs psychologiques qui, utilisés dans l'esprit d'un homme, le font regretter et revenir vers la femme qu'il avait juré de ne plus jamais vouloir, en moins de 8 jours !!</p>
