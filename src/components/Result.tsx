@@ -325,202 +325,17 @@ export default function Result({ answers, onRestart }: Props) {
   }, []);
 
   return (
-    <main data-quiz-screen="result" className={`mx-auto w-full max-w-md px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] transition-[padding] duration-300 ${showSticky ? "pt-[7.5rem]" : "pt-8"}`}>
-      <section className="animate-fade-up text-center">
-        <p className="eyebrow">{answers.name ? `Diagnostic personnalisé de ${answers.name}` : "Ton diagnostic personnalisé"}</p>
-        <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_40px_rgba(201,145,42,.18)]">
-          <Rose className="h-9 w-9" />
+    <main data-quiz-screen="result" className="mx-auto w-full max-w-md px-5 pb-16 pt-8">
+      <section className="animate-fade-up rounded-[28px] border border-red-200 bg-white p-6 text-left shadow-xl">
+        <div className="flex items-center justify-between">
+          <p className="text-[11px] font-extrabold uppercase tracking-[.18em] text-red-600">● Diagnostic de ton cas</p>
+          {answers.name && <span className="text-xs font-bold text-neutral-500">{answers.name}</span>}
         </div>
-        <h1 className="mt-5 text-[2.15rem] leading-tight">Il peut regretter, penser à toi sans arrêt et revenir de lui-même</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il existe un code de phrases et de techniques psychologiques pour inverser la dynamique : il regrette, il pense à toi, il revient — sans que tu supplies, sans te changer, en quelques jours.</p>
-        <p className="mt-5 text-center text-[15px] font-bold leading-relaxed text-cream"><span className="text-wine underline">LE CODE</span> : 3 phases, 4 techniques nommées et une application qui te dit exactement quoi envoyer, quand l'envoyer et quoi répondre ensuite.</p>
-        <p className="mt-4 font-display text-xl font-bold text-gold-light">Profil : {profile.archetype}</p>
-        <p className="mt-4 text-[15px] leading-relaxed text-cream/75">{profile.summary}</p>
-        <div className="mt-5 grid grid-cols-2 gap-2 text-left text-[13px]">
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Situation</span>{situationLabels[situation]}</div>
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Objectif</span>{wishLabels[answers.wish] || "Retrouver une dynamique plus juste"}</div>
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Blocage</span>{blockerLabels[answers.blocker] || "Trouver les bons mots"}</div>
-          <div className="glass p-3"><span className="block text-[10px] font-bold uppercase tracking-wider text-gold">Ton recommandé</span>{styleLabels[answers.style] || "naturel et juste"}</div>
-        </div>
+        <h1 className="mt-4 text-[2.2rem] font-extrabold leading-[1.05] text-red-600">Il est en train de fermer la porte</h1>
+        <p className="mt-4 text-[15px] leading-relaxed text-neutral-800">Son silence ne veut pas dire que tout est fini. Il montre que le moindre geste impulsif peut transformer la distance en blocage définitif. Si tu essaies de régler ça dans le désespoir, tu risques de renforcer exactement l'image qui l'a éloigné.</p>
       </section>
-
-      <section className="glass mt-8 p-5" aria-labelledby="metrics">
-        <h2 id="metrics" className="text-2xl">Ton tableau de bord</h2>
-        <div className="mt-5 space-y-5">
-          {profile.metrics.map((metric, index) => (
-            <div key={metric.label}>
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-sans text-sm font-bold tracking-normal text-cream">{metric.label}</h3>
-                <span className="font-display text-2xl font-bold text-gold-light">{metric.value}%</span>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={metric.value} aria-label={metric.label}>
-                <div className="metric-bar h-full rounded-full bg-gradient-to-r from-wine to-gold" style={{ width: `${metric.value}%`, animationDelay: `${index * 120}ms` }} />
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-cream/50">{metric.hint}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
+      <p className="mt-8 text-[1.35rem] font-extrabold leading-snug text-cream"><span className="text-red-500 underline">RÉVÉLÉ :</span> 2 déclencheurs psychologiques qui, utilisés dans l'esprit d'un homme, le font regretter et revenir vers la femme qu'il avait juré de ne plus jamais vouloir, en moins de 8 jours !!</p>
       <MiniVsl />
-
-      <section className="mt-8" aria-labelledby="phrase-preview">
-        <h2 id="phrase-preview" className="text-center text-3xl">Ta première phrase</h2>
-        <div className="glass mt-5 p-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-gold"><Message className="h-4 w-4" /> Aperçu adapté à ta situation</p>
-          <blockquote className="mt-4 font-display text-[1.45rem] italic leading-snug text-cream">{phrasePreview[situation]}</blockquote>
-          <div className="relative mt-5">
-            <div className="space-y-2" aria-label="Contenu débloqué dans le programme">
-              {["La phrase de relance si sa réponse reste vague", "La réponse à envoyer s’il se rapproche", "Les 6 phrases interdites dans ta situation"].map((item) => (
-                <p key={item} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-cream/60">
-                  <Lock className="h-4 w-4 shrink-0 text-gold" /><span className="select-none blur-[1.5px]">{item}</span>
-                </p>
-              ))}
-            </div>
-            <a
-              href={getCheckoutUrl()}
-              onClick={emitCheckoutClick}
-              data-checkout-cta="true"
-              className="locked-phrases-cta checkout-cta !px-3.5 !py-2.5"
-              aria-label={`Débloquer le Code + l'application pour ${offer.price}, ancien prix ${offer.anchorPrice}`}
-            >
-              <span aria-hidden="true" className="flex flex-col items-center gap-1 leading-none">
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <Unlock className="h-4 w-4 shrink-0 text-gold-light" />
-                  <span>Débloquer le Code + l'application</span>
-                </span>
-                <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-                  <s className="text-[11px] font-semibold text-cream/50 decoration-cream/40 decoration-2">{offer.anchorPrice}</s>
-                  <span className="text-[14px] text-gold-light">{offer.price}</span>
-                </span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-
-<section className="mt-12" aria-labelledby="plan">
-        <h2 id="plan" className="text-center text-3xl">Ton plan de 7 jours</h2>
-        <ol className="mt-6 space-y-3">
-          {profile.plan.map((step) => (
-            <li key={step.day} className="glass flex gap-4 p-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-wine to-wine-dark text-[11px] font-extrabold uppercase text-white">{step.day.replace("Jour ", "J")}</span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold">{step.day}</p>
-                <h3 className="mt-1 font-sans text-[15px] font-bold tracking-normal text-cream">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-cream/65">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="glass mt-10 border-gold/35 p-5" aria-labelledby="offre-resume">
-        <p className="eyebrow text-center">Ce que tu reçois immédiatement</p>
-        <h2 id="offre-resume" className="mt-3 text-center text-2xl">Le Code de la Reconquête + application complète</h2>
-        <ul className="mt-4 space-y-2 text-sm text-cream/75">
-          {["3 phases : Récupération, Réallumage, Réattraction", "4 techniques : Message restaurateur, Technique Alpha, les 6 phrases interdites, Mystère irrésistible", "Application avec mode SOS, simulateur, plan de 7 jours et journal — accès immédiat par e-mail"].map((item) => (
-            <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{item}</li>
-          ))}
-        </ul>
-        <div className="mt-5 flex items-baseline justify-center gap-3">
-          <s className="font-display text-lg font-semibold text-cream/40 decoration-cream/35 decoration-2">{offer.anchorPrice}</s>
-          <p className="font-display text-4xl font-bold text-gold-light">{offer.price}</p>
-        </div>
-        <p className="mt-1 text-center text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
-        <div className="mt-5"><Cta>Je veux le Code et l'application — accès immédiat</Cta></div>
-        <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs leading-relaxed text-cream/70">
-          <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours sans risque
-        </p>
-      </section>
-
-
-      <section className="mt-12" aria-labelledby="programme">
-        <h2 id="programme" className="text-center text-3xl">Dans l'application</h2>
-        <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-relaxed text-cream/60">
-          Un espace simple pour savoir quoi écrire, quand l’envoyer et comment répondre.
-        </p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {modules.map((module) => (
-            <article key={module.title} className="glass p-4">
-              <h3 className="font-sans text-[15px] font-bold tracking-normal text-cream">{module.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-cream/65">{module.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-12" aria-labelledby="temoignages">
-        <h2 id="temoignages" className="text-center text-3xl">Retours de clientes</h2>
-        <p className="mx-auto mt-2 max-w-sm text-center text-xs leading-relaxed text-cream/50">Expériences individuelles présentées à titre d’exemple. Elles ne garantissent pas un résultat identique.</p>
-        <div className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {testimonials.map((testimonial) => (
-            <figure key={testimonial.name} className="glass w-[82%] max-w-[330px] shrink-0 snap-center p-4">
-              <div className="flex items-center gap-3">
-                <img src={MEDIA_BASE + testimonial.image} alt="" width={44} height={44} loading="lazy" className="h-11 w-11 rounded-full object-cover ring-1 ring-gold/40" />
-                <div>
-                  <figcaption className="text-sm font-bold text-cream">{testimonial.name}</figcaption>
-                  <div className="flex text-gold-light" aria-label={`${testimonial.rating} étoiles sur 5`}>
-                    {Array.from({ length: 5 }).map((_, index) => <Star key={index} filled={index < testimonial.rating} className="h-3.5 w-3.5" />)}
-                  </div>
-                </div>
-              </div>
-              <blockquote className="mt-3 text-[13.5px] italic leading-relaxed text-cream/70">« {testimonial.text} »</blockquote>
-            </figure>
-          ))}
-        </div>
-        <ProofCarousel />
-      </section>
-
-      <section ref={offerRef} className="mt-12" aria-labelledby="offre">
-        <div className="glass relative overflow-hidden border-gold/40 p-6 text-center">
-          <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-wine/30 blur-3xl" />
-          <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/45 bg-gradient-to-b from-wine/35 to-transparent text-gold-light shadow-[0_0_38px_rgba(201,145,42,.2)]" aria-hidden>
-            <Rose className="rose-pulse h-9 w-9" />
-          </div>
-          <p className="eyebrow relative mt-4">Accès immédiat</p>
-          <h2 id="offre" className="relative mt-3 text-[1.8rem]">Obtiens le Code et l'application {offer.name}</h2>
-          <p className="relative mx-auto mt-3 max-w-sm text-sm leading-relaxed text-cream/65">Phrases par situation, réponses selon sa réaction, timing, erreurs à éviter et plan d’application sur 7 jours.</p>
-          <div className="relative mt-6 flex items-baseline justify-center gap-3">
-            <s className="font-display text-xl font-semibold text-cream/40 decoration-cream/35 decoration-2" aria-label={`Ancien prix ${offer.anchorPrice}`}>{offer.anchorPrice}</s>
-            <p className="font-display text-6xl font-bold text-gold-light">{offer.price}</p>
-          </div>
-          <p className="relative mt-1 text-xs font-semibold uppercase tracking-[.14em] text-cream/55">Paiement unique · accès par e-mail</p>
-          <div className="relative mt-6"><Cta className="btn-primary--hero">Je veux le Code et l'application — accès immédiat</Cta></div>
-          <p className="relative mt-4 flex items-center justify-center gap-2 text-xs leading-relaxed text-cream/65">
-            <Shield className="h-4 w-4 shrink-0 text-gold" /> Garantie {offer.guaranteeDays} jours sans risque
-          </p>
-          <ul className="relative mt-5 space-y-2 text-left text-sm text-cream/75">
-            {["Paiement 100% sécurisé", "Moyens de paiement affichés selon ton pays", "Programme éducatif, sans promesse de résultat garanti"].map((item) => (
-              <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <LeadCapture answers={answers} />
-
-      <section className="mt-12" aria-labelledby="faq">
-        <h2 id="faq" className="text-center text-3xl">Questions fréquentes</h2>
-        <div className="mt-6 space-y-2.5">
-          {faq.map((item) => (
-            <details key={item.q} className="glass group overflow-hidden">
-              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-cream [&::-webkit-details-marker]:hidden">
-                {item.q}<Chevron className="h-5 w-5 shrink-0 text-gold transition group-open:rotate-180" />
-              </summary>
-              <p className="px-4 pb-4 text-sm leading-relaxed text-cream/65">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <Cta className="!px-4" ariaLabel={`Accéder pour ${offer.price}, ancien prix ${offer.anchorPrice}`}>
-          <PriceCtaLabel />
-        </Cta>
-      </section>
-
       <footer className="mt-12 border-t border-white/10 pt-6 text-center text-xs leading-relaxed text-cream/45">
         <p className="font-semibold text-cream/65">{offer.name}</p>
         <p className="mx-auto mt-2 max-w-sm">Contenu éducatif sur la communication relationnelle. Il ne remplace pas un accompagnement thérapeutique et ne garantit aucun résultat.</p>
@@ -532,8 +347,6 @@ export default function Result({ answers, onRestart }: Props) {
         </nav>
         <p className="mt-3">© {new Date().getFullYear()} {offer.name}. Tous droits réservés.</p>
       </footer>
-
-
       {legal && <LegalModal kind={legal} onClose={() => setLegal(null)} />}
     </main>
   );
