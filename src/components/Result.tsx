@@ -326,27 +326,13 @@ export default function Result({ answers, onRestart }: Props) {
 
   return (
     <main data-quiz-screen="result" className="mx-auto w-full max-w-md px-5 pb-16 pt-8">
-      <section className="animate-fade-up rounded-[28px] border border-red-200 bg-white p-6 text-left shadow-xl">
-        <div className="flex items-center justify-between">
-          <p className="text-[11px] font-extrabold uppercase tracking-[.18em] text-red-600">● Diagnostic de ton cas</p>
-          {answers.name && <span className="text-xs font-bold text-neutral-500">{answers.name}</span>}
-        </div>
-        <h1 className="mt-4 text-[2.2rem] font-extrabold leading-[1.05] text-red-600">Il est en train de fermer la porte</h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-neutral-800">Son silence ne veut pas dire que tout est fini. Il montre que le moindre geste impulsif peut transformer la distance en blocage définitif. Si tu essaies de régler ça dans le désespoir, tu risques de renforcer exactement l'image qui l'a éloigné.</p>
+      <section className="animate-fade-up text-center">
+        <p className="eyebrow">● Diagnostic de ton cas{answers.name ? ` · ${answers.name}` : ""}</p>
+        <h1 className="mt-5 text-[2.15rem] leading-tight">Il est en train de fermer la porte</h1>
+        <p className="mt-4 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre que le moindre geste impulsif peut transformer la distance en blocage définitif. Si tu essaies de régler ça dans le désespoir, tu risques de renforcer exactement l'image qui l'a éloigné.</p>
       </section>
-      <p className="mt-8 text-[1.35rem] font-extrabold leading-snug text-cream"><span className="text-red-500 underline">RÉVÉLÉ :</span> 2 déclencheurs psychologiques qui, utilisés dans l'esprit d'un homme, le font regretter et revenir vers la femme qu'il avait juré de ne plus jamais vouloir, en moins de 8 jours !!</p>
       <MiniVsl />
-      <footer className="mt-12 border-t border-white/10 pt-6 text-center text-xs leading-relaxed text-cream/45">
-        <p className="font-semibold text-cream/65">{offer.name}</p>
-        <p className="mx-auto mt-2 max-w-sm">Contenu éducatif sur la communication relationnelle. Il ne remplace pas un accompagnement thérapeutique et ne garantit aucun résultat.</p>
-        <nav className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2" aria-label="Informations légales">
-          <button onClick={() => setLegal("privacy")} className="min-h-[44px] font-semibold text-cream/65 underline-offset-4 hover:underline">Confidentialité</button>
-          <button onClick={() => setLegal("terms")} className="min-h-[44px] font-semibold text-cream/65 underline-offset-4 hover:underline">Conditions</button>
-          <button onClick={() => setLegal("support")} className="min-h-[44px] font-semibold text-cream/65 underline-offset-4 hover:underline">Support</button>
-          <button onClick={onRestart} className="min-h-[44px] font-semibold text-cream/65 underline-offset-4 hover:underline">Refaire le quiz</button>
-        </nav>
-        <p className="mt-3">© {new Date().getFullYear()} {offer.name}. Tous droits réservés.</p>
-      </footer>
+      <p className="mt-10 text-center text-[1.35rem] font-extrabold leading-snug text-cream"><span className="text-gold-light underline">RÉVÉLÉ :</span> 2 déclencheurs psychologiques qui, utilisés dans l'esprit d'un homme, le font regretter et revenir vers la femme qu'il avait juré de ne plus jamais vouloir, en moins de 8 jours !!</p>
       {legal && <LegalModal kind={legal} onClose={() => setLegal(null)} />}
     </main>
   );
