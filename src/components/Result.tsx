@@ -166,10 +166,8 @@ function MiniVsl() {
     setStarted(true);
   };
   return (
-    <section className="mt-8" aria-labelledby="mini-vsl">
-      <p className="eyebrow text-center">Avant de lui écrire</p>
-      <h2 id="mini-vsl" className="mt-3 text-center text-3xl">Écoute ceci, 60 secondes</h2>
-      <div className="relative mx-auto mt-6 w-full max-w-[320px] overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_25px_60px_rgba(0,0,0,.55)]">
+    <section className="mt-5" aria-label="Vidéo">
+      <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_25px_60px_rgba(0,0,0,.55)]">
         <video
           ref={videoRef}
           className="aspect-[9/16] w-full bg-black object-cover"
