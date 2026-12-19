@@ -330,7 +330,7 @@ export default function Result({ answers, onRestart }: Props) {
         <p className="mt-4 text-[15px] leading-relaxed text-cream/75">Son silence ne veut pas dire que tout est fini. Il montre que le moindre geste impulsif peut transformer la distance en blocage définitif. Si tu essaies de régler ça dans le désespoir, tu risques de renforcer exactement l'image qui l'a éloigné.</p>
       </section>
       <MiniVsl />
-      <p className="mt-10 text-center text-[1.35rem] font-extrabold leading-snug text-cream"><span className="text-gold-light underline">RÉVÉLÉ :</span> 2 déclencheurs psychologiques qui, utilisés dans l'esprit d'un homme, le font regretter et revenir vers la femme qu'il avait juré de ne plus jamais vouloir, en moins de 8 jours !!</p>
+      <p className="mt-10 text-center font-display text-[1.55rem] font-bold leading-snug text-cream"><span className="text-gold-light underline decoration-gold/60 underline-offset-4">RÉVÉLÉ :</span> 2 déclencheurs psychologiques qui, utilisés dans l'esprit d'un homme, le font regretter et revenir vers la femme qu'il avait juré de ne plus jamais vouloir, en moins de 8 jours !!</p>
       {legal && <LegalModal kind={legal} onClose={() => setLegal(null)} />}
     </main>
   );
