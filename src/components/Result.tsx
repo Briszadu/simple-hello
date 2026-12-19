@@ -400,6 +400,22 @@ export default function Result({ answers, onRestart }: Props) {
       </section>
 
 
+<section className="mt-12" aria-labelledby="plan">
+        <h2 id="plan" className="text-center text-3xl">Ton plan de 7 jours</h2>
+        <ol className="mt-6 space-y-3">
+          {profile.plan.map((step) => (
+            <li key={step.day} className="glass flex gap-4 p-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-wine to-wine-dark text-[11px] font-extrabold uppercase text-white">{step.day.replace("Jour ", "J")}</span>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold">{step.day}</p>
+                <h3 className="mt-1 font-sans text-[15px] font-bold tracking-normal text-cream">{step.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-cream/65">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="glass mt-10 border-gold/35 p-5" aria-labelledby="offre-resume">
         <p className="eyebrow text-center">Ce que tu reçois immédiatement</p>
         <h2 id="offre-resume" className="mt-3 text-center text-2xl">Le Code de la Reconquête + application complète</h2>
@@ -419,21 +435,6 @@ export default function Result({ answers, onRestart }: Props) {
         </p>
       </section>
 
-      <section className="mt-12" aria-labelledby="plan">
-        <h2 id="plan" className="text-center text-3xl">Ton plan de 7 jours</h2>
-        <ol className="mt-6 space-y-3">
-          {profile.plan.map((step) => (
-            <li key={step.day} className="glass flex gap-4 p-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-wine to-wine-dark text-[11px] font-extrabold uppercase text-white">{step.day.replace("Jour ", "J")}</span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-gold">{step.day}</p>
-                <h3 className="mt-1 font-sans text-[15px] font-bold tracking-normal text-cream">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-cream/65">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
 
       <section className="mt-12" aria-labelledby="programme">
         <h2 id="programme" className="text-center text-3xl">Dans l'application</h2>
