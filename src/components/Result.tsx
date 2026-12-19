@@ -399,13 +399,6 @@ export default function Result({ answers, onRestart }: Props) {
         </div>
       </section>
 
-      <section className="mt-10" aria-labelledby="app-apercu">
-        <p className="eyebrow text-center">Voici ton application</p>
-        <h2 id="app-apercu" className="mt-3 text-center text-3xl">Le Code, dans ta poche</h2>
-        <div className="mt-7">
-          <AppDemo answers={answers} situation={situation} plan={profile.plan} />
-        </div>
-      </section>
 
       <section className="glass mt-10 border-gold/35 p-5" aria-labelledby="offre-resume">
         <p className="eyebrow text-center">Ce que tu reçois immédiatement</p>
