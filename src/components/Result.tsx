@@ -194,7 +194,7 @@ function MiniVsl() {
       </div>
       <div className={`mx-auto mt-5 max-w-[320px] transition-all duration-700 ${showCta ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
         <Cta>Accéder au code maintenant</Cta>
-        <p className="mt-2 text-center text-xs text-cream/60">{offer.anchorPrice} → {offer.price} · garantie {offer.guaranteeDays} jours</p>
+        <p className="mt-2 text-center text-xs text-cream/60"><s className="decoration-2">{offer.anchorPrice}</s> → {offer.price} · garantie {offer.guaranteeDays} jours</p>
       </div>
     </section>
   );
